@@ -94,7 +94,7 @@ export function HeroLeadForm() {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-[#e3e9f3] bg-[#f7f9fc] px-3.5 py-2.5 text-sm text-[#0b1221] placeholder:text-[#7c899d] transition-all duration-150 focus:border-[#4361ee] focus:bg-white focus:ring-4 focus:ring-[#4361ee]/10 focus:outline-none";
+    "w-full rounded-xl border border-[#e8ecf3] bg-white px-4 py-3 text-sm text-[#0b1221] placeholder:text-[#9aa5b5] transition-all duration-150 focus:border-[#4361ee] focus:ring-4 focus:ring-[#4361ee]/10 focus:outline-none";
 
   if (status === "success") {
     return (
@@ -140,26 +140,17 @@ export function HeroLeadForm() {
   }
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-[#e3e9f3] bg-white p-6 shadow-[0_24px_60px_-15px_rgba(11,18,33,0.1)] ring-1 ring-[#0b1221]/[0.03] sm:p-8">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#4361ee] via-[#60a5fa] to-[#4361ee]"
-      />
-      <div className="flex items-start justify-between gap-4 border-b border-[#edf1f7] pb-4">
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#4361ee]">
-            Free Consultation &amp; Estimate
-          </p>
-          <h2 className="mt-1 text-lg font-bold text-[#0b1221] sm:text-xl">
-            Request a Project Proposal
-          </h2>
-        </div>
-        <span className="shrink-0 rounded-full bg-[#eef2ff] px-3 py-1 text-[11px] font-medium text-[#4361ee]">
-          1-Day Reply
-        </span>
+    <div className="relative rounded-[1.75rem] border border-[#eef1f6] bg-white p-7 shadow-[0_30px_80px_-30px_rgba(11,18,33,0.18)] sm:p-9">
+      <div>
+        <p className="text-xs font-medium text-[#4361ee]">
+          Free consultation &amp; estimate
+        </p>
+        <h2 className="mt-2 text-xl font-semibold tracking-tight text-[#0b1221] sm:text-2xl">
+          Tell us about your project
+        </h2>
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
+      <form onSubmit={handleSubmit} className="mt-7 space-y-4" noValidate>
         {/* Honeypot */}
         <div className="hidden" aria-hidden="true">
           <label htmlFor="hero-website-field">Website</label>
@@ -176,10 +167,10 @@ export function HeroLeadForm() {
 
         {/* Service Selector Pills */}
         <div>
-          <span className="block text-xs font-medium text-[#526075]">
+          <span className="block text-xs font-medium text-[#6b7789]">
             What do you want to build?
           </span>
-          <div className="mt-2 flex flex-wrap gap-1.5">
+          <div className="mt-2.5 flex flex-wrap gap-2">
             {quickServices.map((item) => {
               const active = form.service === item.value;
               return (
@@ -187,10 +178,10 @@ export function HeroLeadForm() {
                   key={item.value}
                   type="button"
                   onClick={() => setForm({ ...form, service: item.value })}
-                  className={`rounded-full px-3 py-1.5 text-xs font-medium transition-all duration-150 ${
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-150 ${
                     active
-                      ? "bg-[#4361ee] text-white shadow-2xs"
-                      : "border border-[#e3e9f3] bg-[#f7f9fc] text-[#526075] hover:border-[#4361ee] hover:text-[#0b1221]"
+                      ? "bg-[#0b1221] text-white"
+                      : "border border-[#e8ecf3] text-[#5b6779] hover:border-[#0b1221] hover:text-[#0b1221]"
                   }`}
                 >
                   {item.label}
@@ -306,7 +297,7 @@ export function HeroLeadForm() {
           />
         </div>
 
-        <label className="flex items-start gap-2.5 text-[11px] leading-relaxed text-[#526075]">
+        <label className="flex items-start gap-2.5 text-xs leading-relaxed text-[#7c899d]">
           <input
             type="checkbox"
             checked={form.consent}
@@ -329,12 +320,18 @@ export function HeroLeadForm() {
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="w-full rounded-full bg-[#0b1221] px-6 py-3 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(11,18,33,0.14)] transition-all duration-200 hover:bg-[#1a253d] active:scale-[0.99] disabled:opacity-60"
+          className="mt-2 w-full rounded-full bg-[#0b1221] px-6 py-3.5 text-sm font-medium text-white transition-all duration-200 hover:bg-[#1a253d] active:scale-[0.99] disabled:opacity-60"
         >
           {status === "submitting"
-            ? "Sending Request..."
-            : "Get Your Free Project Estimate →"}
+            ? "Sending…"
+            : "Get my free estimate →"}
         </button>
+
+        <p className="pt-2 text-xs leading-relaxed text-[#7c899d]">
+          <span className="font-medium text-[#0b1221]">What happens next?</span>{" "}
+          We review your request, reply within one business day, and book a
+          short call to share scope and pricing.
+        </p>
       </form>
     </div>
   );

@@ -377,6 +377,14 @@ export function ContactForm() {
       >
         {status === "submitting" ? "Sending Enquiry..." : "Submit Project Enquiry →"}
       </button>
+
+      <p className="border-t border-[#edf1f7] pt-4 text-xs leading-relaxed text-[#526075]">
+        <strong className="font-semibold text-[#0b1221]">
+          What happens after you submit:
+        </strong>{" "}
+        We review your project details, respond within one business day, and
+        arrange a discovery call to outline milestones, timeline, and pricing.
+      </p>
     </form>
   );
 }

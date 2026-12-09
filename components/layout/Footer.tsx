@@ -76,24 +76,28 @@ export function Footer() {
           </nav>
 
           <div className="flex items-center gap-2.5">
-            <a
-              href={siteConfig.social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#e7ecf3] bg-[#f7f9fc] text-xs font-semibold text-[#0b1221] transition-colors hover:border-[#4361ee] hover:text-[#4361ee]"
-            >
-              in
-            </a>
-            <a
-              href={siteConfig.social.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Facebook"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#e7ecf3] bg-[#f7f9fc] text-xs font-semibold text-[#0b1221] transition-colors hover:border-[#4361ee] hover:text-[#4361ee]"
-            >
-              f
-            </a>
+            {siteConfig.social.linkedin ? (
+              <a
+                href={siteConfig.social.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#e7ecf3] bg-[#f7f9fc] text-xs font-semibold text-[#0b1221] transition-colors hover:border-[#4361ee] hover:text-[#4361ee]"
+              >
+                in
+              </a>
+            ) : null}
+            {siteConfig.social.facebook ? (
+              <a
+                href={siteConfig.social.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#e7ecf3] bg-[#f7f9fc] text-xs font-semibold text-[#0b1221] transition-colors hover:border-[#4361ee] hover:text-[#4361ee]"
+              >
+                f
+              </a>
+            ) : null}
             <a
               href={siteConfig.whatsappUrl}
               target="_blank"

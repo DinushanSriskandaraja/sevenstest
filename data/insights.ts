@@ -224,6 +224,45 @@ export const insightArticles: InsightArticle[] = [
       },
     ],
   },
+  {
+    slug: "how-to-choose-a-website-development-company-in-sri-lanka",
+    title: "How to Choose a Website Development Company in Sri Lanka",
+    excerpt:
+      "Key questions Sri Lankan business owners should ask before hiring a web development partner—covering ownership, SEO readiness, speed, and post-launch support.",
+    category: "Website Development",
+    publishedAt: "2026-12-01",
+    readingTime: "5 min read",
+    author: {
+      name: "Sevens Solutions Editorial",
+      role: "Engineering & Strategy Team",
+    },
+    keywords: [
+      "how to choose a website development company",
+      "website development company Sri Lanka",
+      "web developers Sri Lanka",
+    ],
+    sections: [
+      {
+        heading: "Look Beyond Visual Mockups",
+        paragraphs: [
+          "A polished visual mockup is only one part of an effective business website. Before committing to a developer or agency in Sri Lanka, check how they handle mobile speed, search engine indexing, security headers, and enquiry form tracking.",
+        ],
+      },
+      {
+        heading: "Five Questions to Ask Before Signing",
+        paragraphs: [
+          "Asking practical questions upfront protects your budget and timeline:",
+        ],
+        bullets: [
+          "Will we own our domain name, hosting account, and source code?",
+          "Is technical SEO (unique titles, canonicals, XML sitemap, Schema.org) included by default?",
+          "How will enquiry forms, WhatsApp clicks, and conversions be tracked?",
+          "What is the exact milestone schedule and post-launch support arrangement?",
+          "How are ongoing content updates handled after the site goes live?",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getInsightBySlug(slug: string): InsightArticle | undefined {

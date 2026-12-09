@@ -1,4 +1,4 @@
-export type ProjectCategory = "Client Project" | "Internal Demonstration";
+export type ProjectCategory = "Client Project" | "Sample Architecture";
 
 export interface CaseStudy {
   slug: string;
@@ -20,7 +20,7 @@ export const portfolioProjects: CaseStudy[] = [
   {
     slug: "lanka-boutique-stays-booking-portal",
     title: "Direct-Booking Hospitality Website & Enquiry Portal",
-    category: "Internal Demonstration",
+    category: "Sample Architecture",
     clientType: "Hospitality & Boutique Villas (Reference Build)",
     industry: "Tourism & Hospitality",
     serviceType: "Website Development",
@@ -49,7 +49,7 @@ export const portfolioProjects: CaseStudy[] = [
   {
     slug: "ceylon-retail-commerce-platform",
     title: "Omnichannel Retail Storefront & Order Management System",
-    category: "Internal Demonstration",
+    category: "Sample Architecture",
     clientType: "Multi-Category Retail Merchant (Reference Build)",
     industry: "Retail & E-commerce",
     serviceType: "E-commerce Development",
@@ -78,7 +78,7 @@ export const portfolioProjects: CaseStudy[] = [
   {
     slug: "operations-workflow-management-dashboard",
     title: "Multi-Branch Operations & Inventory Web Application",
-    category: "Internal Demonstration",
+    category: "Sample Architecture",
     clientType: "Distribution & Service Business (Reference Build)",
     industry: "Operations & Logistics",
     serviceType: "Web Application Development",
@@ -107,7 +107,7 @@ export const portfolioProjects: CaseStudy[] = [
   {
     slug: "corporate-advisory-web-platform",
     title: "Professional Services Website & Consultation Intake System",
-    category: "Internal Demonstration",
+    category: "Sample Architecture",
     clientType: "Advisory & Consulting Firm (Reference Build)",
     industry: "Professional Services",
     serviceType: "Website Development",

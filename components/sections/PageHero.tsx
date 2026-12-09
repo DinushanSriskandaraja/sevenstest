@@ -29,27 +29,27 @@ export function PageHero({
   trackingSource = "page_hero",
 }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden border-b border-[#edf1f7] bg-gradient-to-b from-[#f7f9fc] via-white to-white py-16 text-[#0b1221] sm:py-20 lg:py-24">
+    <section className="relative overflow-hidden bg-white pb-20 pt-16 sm:pb-24 sm:pt-20 lg:pb-32 lg:pt-24">
       <div
         aria-hidden="true"
-        className="animate-subtle-pulse pointer-events-none absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-[#4361ee]/[0.07] blur-3xl"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-gradient-to-b from-[#f5f7fc] to-transparent"
       />
 
       <Container className="relative">
         {breadcrumbs ? <Breadcrumbs items={breadcrumbs} /> : null}
 
-        <div className="max-w-3xl">
-          <span className="animate-fade-up mb-4 inline-flex items-center gap-2 rounded-full border border-[#e3e9f5] bg-white px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4361ee] shadow-2xs">
+        <div className="mt-6 max-w-3xl">
+          <p className="animate-fade-up text-xs font-medium tracking-wide text-[#4361ee]">
             {eyebrow}
-          </span>
-          <h1 className="animate-fade-up-delay-1 text-3xl font-bold tracking-[-0.03em] text-[#0b1221] sm:text-4xl lg:text-[3rem] lg:leading-[1.1]">
+          </p>
+          <h1 className="animate-fade-up-delay-1 mt-4 text-4xl font-semibold tracking-[-0.03em] text-[#0b1221] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
             {title}
           </h1>
-          <p className="animate-fade-up-delay-2 mt-5 text-base leading-relaxed text-[#526075] sm:text-lg">
+          <p className="animate-fade-up-delay-2 mt-6 max-w-2xl text-lg leading-relaxed text-[#5b6779]">
             {description}
           </p>
 
-          <div className="animate-fade-up-delay-3 mt-8 flex flex-wrap items-center gap-3.5">
+          <div className="animate-fade-up-delay-3 mt-10 flex flex-wrap items-center gap-3">
             <Button
               href={primaryCtaHref}
               variant="primary"
@@ -62,18 +62,14 @@ export function PageHero({
             </Button>
 
             {secondaryCtaLabel && secondaryCtaHref ? (
-              <Button
-                href={secondaryCtaHref}
-                variant="outline-dark"
-                size="lg"
-              >
+              <Button href={secondaryCtaHref} variant="ghost" size="lg">
                 {secondaryCtaLabel}
               </Button>
             ) : showWhatsApp ? (
               <Button
                 href={siteConfig.whatsappUrl}
                 external
-                variant="outline-dark"
+                variant="ghost"
                 size="lg"
                 trackingType="whatsapp"
                 trackingSource={trackingSource}

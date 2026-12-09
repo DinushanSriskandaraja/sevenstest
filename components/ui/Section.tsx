@@ -12,7 +12,7 @@ interface SectionProps {
 
 const toneClasses: Record<SectionTone, string> = {
   white: "bg-white text-[#0b1221]",
-  subtle: "bg-[#f7f9fc] text-[#0b1221]",
+  subtle: "bg-[#fafbfd] text-[#0b1221]",
   dark: "bg-[#0b1221] text-white",
   "dark-secondary": "bg-[#131c31] text-white",
 };
@@ -27,7 +27,7 @@ export function Section({
   return (
     <section
       id={id}
-      className={`${toneClasses[tone]} ${padded ? "py-16 sm:py-20 lg:py-24" : ""} ${className}`}
+      className={`${toneClasses[tone]} ${padded ? "py-24 sm:py-28 lg:py-36" : ""} ${className}`}
     >
       {children}
     </section>

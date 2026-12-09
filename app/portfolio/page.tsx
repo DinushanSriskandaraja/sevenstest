@@ -38,8 +38,8 @@ export default function PortfolioPage() {
 
       <PageHero
         eyebrow="Portfolio & Case Studies"
-        title="How We Architect Websites, Stores & Business Applications"
-        description="Review our structured case studies and internal reference architectures. We clearly distinguish between client engagements and internal demonstration builds."
+        title="Sample Architectures & Case Studies"
+        description="Review our structured sample architectures demonstrating how we build websites, online stores, and custom web applications. Each item is clearly labelled as a sample reference build."
         breadcrumbs={[{ label: "Portfolio" }]}
         trackingSource="portfolio_index"
       />

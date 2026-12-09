@@ -1,33 +1,22 @@
+import { contactConfig } from "@/config/contact";
+
 export const siteConfig = {
-  name: "Sevens Solutions",
-  legalName: "Sevens Solutions",
+  name: contactConfig.companyName,
+  legalName: contactConfig.companyName,
   tagline: "We build digital solutions that move businesses forward.",
   description:
-    "Sevens Solutions is a software development company in Sri Lanka building business websites, e-commerce platforms, custom web applications, mobile apps, and business management software.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://sevenssolutions.com",
+    "Sevens Solutions is a website development company in Sri Lanka building business websites, e-commerce platforms, custom web applications, mobile apps, and business management software.",
+  url: contactConfig.productionUrl,
   locale: "en_LK",
-  email: "hello@sevenssolutions.com",
-  phone: "+94 77 000 0000",
-  phoneHref: "tel:+94770000000",
-  whatsappNumber: "94770000000",
-  whatsappUrl:
-    "https://wa.me/94770000000?text=Hello%20Sevens%20Solutions%2C%20I%20would%20like%20to%20discuss%20a%20project.",
-  country: "Sri Lanka",
-  responseCommitment: "We review new enquiries and respond within one business day.",
-  social: {
-    linkedin: "https://www.linkedin.com",
-    facebook: "https://www.facebook.com",
-    github: "https://github.com",
-  },
-  analytics: {
-    ga4Id: process.env.NEXT_PUBLIC_GA4_ID || "",
-    googleAdsId: process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "",
-    googleAdsConversionLabel:
-      process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL || "",
-    metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID || "",
-    googleSiteVerification:
-      process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "",
-  },
+  email: contactConfig.email,
+  phone: contactConfig.phoneDisplay,
+  phoneHref: contactConfig.phoneHref,
+  whatsappNumber: contactConfig.whatsappNumber,
+  whatsappUrl: contactConfig.whatsappUrl,
+  country: contactConfig.country,
+  responseCommitment: contactConfig.responseCommitment,
+  social: contactConfig.social,
+  analytics: contactConfig.analytics,
 } as const;
 
 export interface NavItem {
