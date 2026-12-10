@@ -29,17 +29,12 @@ export function PageHero({
   trackingSource = "page_hero",
 }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden bg-white pb-20 pt-16 sm:pb-24 sm:pt-20 lg:pb-32 lg:pt-24">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-gradient-to-b from-[#f5f7fc] to-transparent"
-      />
-
-      <Container className="relative">
+    <section className="border-b border-[#eef1f6] bg-white pb-20 pt-16 sm:pb-24 sm:pt-20 lg:pb-28 lg:pt-24">
+      <Container>
         {breadcrumbs ? <Breadcrumbs items={breadcrumbs} /> : null}
 
         <div className="mt-6 max-w-3xl">
-          <p className="animate-fade-up text-xs font-medium tracking-wide text-[#4361ee]">
+          <p className="animate-fade-up inline-flex items-center gap-2 rounded-full bg-[#eff6ff] px-3.5 py-1 text-xs font-semibold text-[#2563eb]">
             {eyebrow}
           </p>
           <h1 className="animate-fade-up-delay-1 mt-4 text-4xl font-semibold tracking-[-0.03em] text-[#0b1221] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">

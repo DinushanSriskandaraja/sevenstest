@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --brand-primary: #4361ee;
-  --brand-primary-hover: #3651d4;
-  --brand-primary-tint: #eef2ff;
+  --brand-primary: #2563eb;
+  --brand-primary-hover: #1d4ed8;
+  --brand-primary-tint: #eff6ff;
   --brand-navy: #0b1221;
-  --brand-navy-secondary: #131c31;
+  --brand-navy-secondary: #172554;
   --brand-white: #ffffff;
-  --surface-subtle: #f7f9fc;
-  --surface-muted: #eef2f7;
-  --border-light: #e7ecf3;
+  --surface-subtle: #f6f9ff;
+  --surface-muted: #eff6ff;
+  --border-light: #e5edf8;
   --border-dark: #1e293b;
   --text-primary: #0b1221;
-  --text-secondary: #526075;
-  --text-muted: #7c899d;
+  --text-secondary: #4b5870;
+  --text-muted: #748299;
 }
 
 @theme inline {
@@ -44,13 +44,8 @@ body {
 }
 
 ::selection {
-  background-color: #eef2ff;
-  color: #4361ee;
-}
-
-.bg-hero-dots {
-  background-image: radial-gradient(rgba(67, 97, 238, 0.12) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-color: #dbeafe;
+  color: #1d4ed8;
 }
 
 :focus-visible {
@@ -61,7 +56,7 @@ body {
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -72,7 +67,7 @@ body {
 @keyframes dropdownIn {
   from {
     opacity: 0;
-    transform: translateY(8px) scale(0.98);
+    transform: translateY(6px) scale(0.985);
   }
   to {
     opacity: 1;
@@ -80,102 +75,43 @@ body {
   }
 }
 
-@keyframes subtlePulse {
-  0%,
-  100% {
-    opacity: 0.45;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.8;
-    transform: scale(1.08);
-  }
-}
-
-@keyframes floatSlow {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-@keyframes glowDrift {
-  0%,
-  100% {
-    transform: translate(0px, 0px) scale(1);
-  }
-  50% {
-    transform: translate(-18px, 12px) scale(1.08);
-  }
-}
-
-@keyframes faqReveal {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 .animate-fade-up {
-  animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-fade-up-delay-1 {
-  animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.09s both;
+  animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
 }
 
 .animate-fade-up-delay-2 {
-  animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+  animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
 }
 
 .animate-fade-up-delay-3 {
-  animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.27s both;
+  animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
 }
 
 .animate-dropdown {
-  animation: dropdownIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.animate-subtle-pulse {
-  animation: subtlePulse 7s ease-in-out infinite;
-}
-
-.animate-float-slow {
-  animation: floatSlow 6s ease-in-out infinite;
-}
-
-.animate-glow-drift {
-  animation: glowDrift 9s ease-in-out infinite;
-}
-
-details[open] > p {
-  animation: faqReveal 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: dropdownIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .soft-card {
-  border-radius: 1.25rem;
-  border: 1px solid #eef1f6;
+  border-radius: 1.125rem;
+  border: 1px solid #e9f0fa;
   background-color: #ffffff;
-  box-shadow: 0 1px 2px rgba(11, 18, 33, 0.03);
+  box-shadow: 0 8px 30px rgba(37, 99, 235, 0.045);
 }
 
 .soft-card-hover {
-  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.38s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.32s ease;
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.26s ease;
 }
 
 .soft-card-hover:hover {
-  transform: translateY(-4px);
-  border-color: #dfe6f3;
-  box-shadow: 0 18px 40px -12px rgba(11, 18, 33, 0.08);
+  transform: translateY(-2px);
+  border-color: #bfdbfe;
+  box-shadow: 0 16px 38px -10px rgba(37, 99, 235, 0.12);
 }
 
 @media (prefers-reduced-motion: reduce) {

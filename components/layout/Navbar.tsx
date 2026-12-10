@@ -64,10 +64,10 @@ export function Navbar() {
             <li>
               <Link
                 href="/"
-                className={`px-3.5 py-2 text-sm transition-colors ${
+                className={`relative px-3.5 py-2 text-sm transition-colors ${
                   pathname === "/"
-                    ? "font-semibold text-[#4361ee]"
-                    : "text-[#526075] hover:text-[#0b1221]"
+                    ? "font-semibold text-[#0b1221] after:absolute after:inset-x-3.5 after:bottom-0 after:h-[2px] after:rounded-full after:bg-[#2563eb]"
+                    : "text-[#4b5870] hover:text-[#2563eb]"
                 }`}
               >
                 Home
@@ -164,12 +164,12 @@ export function Navbar() {
           <div className="hidden items-center gap-3 lg:flex">
             <Button
               href="/contact"
-              variant="primary"
+              variant="secondary"
               size="sm"
               trackingType="consultation"
               trackingSource="navbar"
             >
-              <span>Get in Touch</span>
+              <span>Get a Free Quote</span>
               <span aria-hidden="true">&rarr;</span>
             </Button>
           </div>

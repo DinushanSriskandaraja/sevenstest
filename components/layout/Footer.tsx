@@ -82,7 +82,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#e7ecf3] bg-[#f7f9fc] text-xs font-semibold text-[#0b1221] transition-colors hover:border-[#4361ee] hover:text-[#4361ee]"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#eff6ff] text-xs font-semibold text-[#2563eb] transition-colors hover:bg-[#2563eb] hover:text-white"
               >
                 in
               </a>
@@ -93,7 +93,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#e7ecf3] bg-[#f7f9fc] text-xs font-semibold text-[#0b1221] transition-colors hover:border-[#4361ee] hover:text-[#4361ee]"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#eff6ff] text-xs font-semibold text-[#2563eb] transition-colors hover:bg-[#2563eb] hover:text-white"
               >
                 f
               </a>
@@ -104,7 +104,7 @@ export function Footer() {
               rel="noopener noreferrer"
               onClick={() => trackWhatsAppClick("footer")}
               aria-label="WhatsApp"
-              className="flex h-8 px-3 items-center justify-center rounded-lg border border-[#e7ecf3] bg-[#f7f9fc] text-xs font-medium text-[#0b1221] transition-colors hover:border-[#4361ee] hover:text-[#4361ee]"
+              className="flex h-9 items-center justify-center rounded-full bg-[#eff6ff] px-3.5 text-xs font-medium text-[#2563eb] transition-colors hover:bg-[#2563eb] hover:text-white"
             >
               WhatsApp
             </a>

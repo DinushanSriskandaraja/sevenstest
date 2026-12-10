@@ -24,15 +24,15 @@ interface ButtonProps {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#0b1221] text-white hover:bg-[#1a253d] border border-transparent shadow-[0_6px_18px_rgba(11,18,33,0.14)] hover:shadow-[0_10px_24px_rgba(11,18,33,0.2)]",
+    "bg-[#2563eb] text-white hover:bg-[#1d4ed8] border border-transparent shadow-[0_8px_20px_rgba(37,99,235,0.28)] hover:shadow-[0_12px_26px_rgba(37,99,235,0.34)]",
   secondary:
-    "bg-[#4361ee] text-white hover:bg-[#3651d4] border border-transparent shadow-[0_6px_18px_rgba(67,97,238,0.22)]",
+    "bg-[#0b1221] text-white hover:bg-[#172554] border border-transparent shadow-[0_6px_18px_rgba(11,18,33,0.16)]",
   "outline-dark":
-    "bg-white text-[#0b1221] border border-[#dce3ee] hover:border-[#0b1221] hover:bg-[#f7f9fc]",
+    "bg-white text-[#0b1221] border border-[#dce6f5] hover:border-[#2563eb] hover:text-[#2563eb]",
   "outline-light":
-    "bg-white text-[#0b1221] border border-transparent hover:bg-[#eef2ff] shadow-sm",
+    "bg-white text-[#0b1221] border border-transparent hover:bg-[#eff6ff] shadow-sm",
   ghost:
-    "bg-transparent text-[#0b1221] hover:text-[#4361ee] border border-transparent",
+    "bg-transparent text-[#0b1221] hover:text-[#2563eb] border border-transparent",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -55,7 +55,7 @@ export function Button({
   trackingType,
   ariaLabel,
 }: ButtonProps) {
-  const classes = `inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-tight transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4361ee] disabled:opacity-50 disabled:cursor-not-allowed ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
+  const classes = `inline-flex min-h-11 items-center justify-center gap-2 rounded-full font-medium tracking-tight transition-all duration-200 ease-out hover:-translate-y-px active:translate-y-0 active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb] disabled:opacity-50 disabled:cursor-not-allowed ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
 
   const handleTracking = () => {
     if (trackingType === "consultation" && trackingSource) {

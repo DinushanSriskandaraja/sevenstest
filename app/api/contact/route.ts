@@ -12,6 +12,7 @@ interface ContactPayload {
   description?: unknown;
   consent?: unknown;
   website?: unknown; // Honeypot
+  source?: unknown;
 }
 
 const RATE_LIMIT_WINDOW_MS = 60_000;
@@ -56,15 +57,23 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true });
     }
 
+    const isQuickForm = body.source === "hero";
+    const notGiven = "Not provided (quick form)";
+
     const fullName = asTrimmedString(body.fullName, 120);
-    const businessName = asTrimmedString(body.businessName, 150);
+    const businessName =
+      asTrimmedString(body.businessName, 150) || (isQuickForm ? notGiven : "");
     const email = asTrimmedString(body.email, 160);
     const phone = asTrimmedString(body.phone, 40);
-    const country = asTrimmedString(body.country, 80);
+    const country =
+      asTrimmedString(body.country, 80) || (isQuickForm ? notGiven : "");
     const service = asTrimmedString(body.service, 80);
-    const budget = asTrimmedString(body.budget, 100);
-    const timeline = asTrimmedString(body.timeline, 100);
-    const description = asTrimmedString(body.description, 3000);
+    const budget =
+      asTrimmedString(body.budget, 100) || (isQuickForm ? notGiven : "");
+    const timeline =
+      asTrimmedString(body.timeline, 100) || (isQuickForm ? notGiven : "");
+    const description =
+      asTrimmedString(body.description, 3000) || (isQuickForm ? notGiven : "");
     const consent = body.consent === true;
 
     if (
@@ -103,6 +112,7 @@ export async function POST(request: Request) {
     }
 
     const submission = {
+      source: isQuickForm ? "home_hero_quick_form" : "contact_page_form",
       fullName,
       businessName,
       email,

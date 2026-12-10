@@ -37,7 +37,7 @@ export function ScrollProgress() {
       className="pointer-events-none fixed left-0 right-0 top-0 z-50 h-[2px] bg-transparent"
     >
       <div
-        className="h-full origin-left bg-[#4361ee] transition-transform duration-75 ease-out"
+        className="h-full origin-left bg-[#2563eb] transition-transform duration-75 ease-out"
         style={{ transform: `scaleX(${progress})` }}
       />
     </div>
