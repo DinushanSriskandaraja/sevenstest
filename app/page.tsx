@@ -2,15 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { buildMetadata, serviceSchema } from "@/lib/seo";
-import { siteConfig } from "@/lib/site-config";
 import { homeServicesOverview } from "@/data/services";
 import { portfolioProjects } from "@/data/portfolio";
 import { approvedTestimonials, verifiedPlatforms } from "@/config/testimonials";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
-import { Section } from "@/components/ui/Section";
-import { SectionHeader } from "@/components/ui/SectionHeader";
-import { Button } from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/Reveal";
 import { HeroLeadForm } from "@/components/forms/HeroLeadForm";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { CtaBanner } from "@/components/sections/CtaBanner";
@@ -30,9 +27,9 @@ export const metadata = buildMetadata({
   ],
 });
 
-const iconProps = {
+const iconStrokeProps = {
   "aria-hidden": true,
-  className: "h-6 w-6",
+  className: "h-5 w-5",
   fill: "none",
   viewBox: "0 0 24 24",
   stroke: "currentColor",
@@ -41,33 +38,33 @@ const iconProps = {
 
 const serviceIcons: Record<string, ReactNode> = {
   "website-development": (
-    <svg {...iconProps}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758" />
+    <svg {...iconStrokeProps}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25A2.25 2.25 0 015.25 3h13.5A2.25 2.25 0 0121 5.25z" />
     </svg>
   ),
   "ecommerce-development": (
-    <svg {...iconProps}>
+    <svg {...iconStrokeProps}>
       <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
     </svg>
   ),
   "web-application-development": (
-    <svg {...iconProps}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+    <svg {...iconStrokeProps}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
     </svg>
   ),
   "mobile-app-development": (
-    <svg {...iconProps}>
+    <svg {...iconStrokeProps}>
       <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
     </svg>
   ),
   "custom-software-development": (
-    <svg {...iconProps}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+    <svg {...iconStrokeProps}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M6 13.5V3.75m0 9.75a1.5 1.5 0 010 3m0-3a1.5 1.5 0 000 3m0 3.75V16.5m12-3V3.75m0 9.75a1.5 1.5 0 010 3m0-3a1.5 1.5 0 000 3m0 3.75V16.5m-6-9V3.75m0 3.75a1.5 1.5 0 010 3m0-3a1.5 1.5 0 000 3m0 9.75V10.5" />
     </svg>
   ),
   "automation-integrations": (
-    <svg {...iconProps}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+    <svg {...iconStrokeProps}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
     </svg>
   ),
 };
@@ -77,50 +74,38 @@ const projectThumbnails: Record<string, string> = {
   "operations-workflow-management-dashboard": "/images/work-dashboard.jpg",
 };
 
-const whyChooseBullets = [
-  "Solutions built around your business requirements",
-  "SEO-ready, mobile-first & WCAG 2.2 AA accessible",
-  "Direct collaboration with our engineering team",
-];
+const projectFrameBackgrounds = [
+  "bg-forest",
+  "bg-accent",
+  "bg-frame-soft",
+] as const;
 
-const deliveryHighlights = [
-  { label: "Reply Time", value: "1 Business Day" },
-  { label: "Code Ownership", value: "100% Yours" },
-  { label: "Accessibility", value: "WCAG 2.2 AA" },
-  { label: "Delivery Model", value: "7-Step Process" },
+const engineeringPillars = [
+  {
+    title: "Built around your business",
+    description:
+      "We scope every feature around your actual customer journey and internal workflow—never bloated templates.",
+  },
+  {
+    title: "Fast, accessible, mobile-first",
+    description:
+      "Lightweight pages, clean semantics, and WCAG-conscious contrast so visitors convert smoothly on any device.",
+  },
+  {
+    title: "Secure and maintainable",
+    description:
+      "Server-side validation, strict security headers, and readable TypeScript code you fully own.",
+  },
+  {
+    title: "Direct communication",
+    description:
+      "Work directly with the engineers building your product—clear milestones, fast replies, and post-launch support.",
+  },
 ];
-
-function RetailMockup() {
-  return (
-    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#eff6ff] to-[#dbeafe] p-5">
-      <div className="w-full max-w-[240px] rounded-xl border border-slate-700/40 bg-[#0b1221] p-3.5 text-white shadow-lg transition-transform duration-500 ease-out group-hover:scale-[1.03]">
-        <div className="flex items-center justify-between border-b border-white/10 pb-2 text-[9px] text-slate-400">
-          <span className="font-semibold tracking-wider text-white">CEYLON RETAIL</span>
-          <span className="rounded-full bg-[#2563eb]/30 px-2 py-0.5 text-blue-200">
-            Bag (2)
-          </span>
-        </div>
-        <div className="mt-2.5 grid grid-cols-2 gap-2">
-          {[
-            { price: "LKR 6,500", tone: "from-[#2563eb]/60 to-slate-800" },
-            { price: "LKR 4,200", tone: "from-slate-600 to-slate-800" },
-          ].map((item) => (
-            <div key={item.price} className="rounded-lg bg-white/[0.06] p-2">
-              <div className={`h-9 rounded bg-gradient-to-br ${item.tone}`} />
-              <div className="mt-1.5 h-1.5 w-11 rounded bg-white/80" />
-              <span className="mt-1 block text-[8px] font-medium text-blue-200">
-                {item.price}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export default function HomePage() {
   const featuredProjects = portfolioProjects.slice(0, 3);
+  const testimonial = approvedTestimonials[0];
 
   return (
     <>
@@ -134,355 +119,308 @@ export default function HomePage() {
         })}
       />
 
-      {/* Airy Cobalt-Blue Studio Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-[#f8fbff] to-[#eff6ff] pb-20 pt-14 sm:pb-24 sm:pt-18 lg:pb-28 lg:pt-22">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-[30rem] w-[30rem] rounded-full bg-[#dbeafe]/70 blur-3xl"
-        />
-
-        <Container className="relative">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
-            <div className="lg:col-span-6">
-              <div className="animate-fade-up inline-flex items-center gap-2 rounded-full bg-[#eff6ff] px-3.5 py-1.5 text-xs font-semibold text-[#2563eb] ring-1 ring-[#dbeafe]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#2563eb]" />
-                <span>Grow Your Business Online &middot; Sri Lanka</span>
+      {/* 1. Warm Cream Editorial Hero + Forest Green Estimate Card */}
+      <section className="bg-page pb-16 pt-10 text-ink sm:pb-20 sm:pt-14 lg:pb-24 lg:pt-16">
+        <Container>
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+            <div className="lg:col-span-7">
+              <div className="animate-fade-up inline-flex items-center gap-2 rounded-full bg-pill px-3.5 py-1.5 text-xs font-medium text-forest">
+                <span>Colombo-based &middot; Serving Sri Lankan &amp; international businesses</span>
               </div>
 
-              <h1 className="animate-fade-up-delay-1 mt-6 text-4xl font-bold tracking-[-0.03em] text-[#0b1221] sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
+              <h1 className="animate-fade-up-delay-1 mt-6 text-4xl font-bold tracking-[-0.03em] text-ink sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]">
                 Website development for Sri Lankan businesses that want{" "}
-                <span className="relative inline-block text-[#2563eb]">
-                  more
-                  <svg
+                <span className="relative z-0 inline-block">
+                  more enquiries.
+                  <span
                     aria-hidden="true"
-                    viewBox="0 0 140 12"
-                    fill="none"
-                    className="absolute -bottom-1.5 left-0 w-full text-[#2563eb]"
-                  >
-                    <path
-                      d="M2 8.5C38 3 96 2 138 7.5"
-                      stroke="currentColor"
-                      strokeWidth="3.5"
-                      strokeLinecap="round"
-                    />
-                  </svg>
+                    className="absolute inset-x-0 bottom-1 -z-10 h-2.5 rounded-xs bg-accent/85"
+                  />
                 </span>
               </h1>
 
-              <p className="animate-fade-up-delay-2 mt-6 max-w-lg text-base leading-relaxed text-[#4b5870] sm:text-lg">
-                Modern, fast, and conversion-focused websites, online stores,
-                and custom software that turn visitors into enquiries.
+              <p className="animate-fade-up-delay-2 mt-5 max-w-xl text-base leading-relaxed text-body sm:text-lg">
+                We design and build fast websites, online stores, and custom
+                software. Tell us what you need and we will reply with a clear
+                estimate within one business day.
               </p>
 
-              <div className="animate-fade-up-delay-3 mt-8 flex flex-wrap items-center gap-4">
-                <Button
-                  href="#quick-estimate"
-                  variant="primary"
-                  size="lg"
-                  trackingType="consultation"
-                  trackingSource="home_hero"
-                >
-                  <span>Get Started Free</span>
-                  <span aria-hidden="true">&rarr;</span>
-                </Button>
-
-                <Link
-                  href="/portfolio"
-                  className="group inline-flex min-h-11 items-center gap-2.5 text-sm font-semibold text-[#0b1221] transition-colors hover:text-[#2563eb]"
-                >
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2563eb] text-[10px] text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
-                    &#9654;
-                  </span>
-                  <span>Explore Our Work</span>
-                </Link>
+              <div className="animate-fade-up-delay-2 mt-8 grid max-w-xl grid-cols-1 gap-3 sm:grid-cols-3">
+                {[
+                  { label: "Reply in", value: "1 business day" },
+                  { label: "Built on", value: "Clean codebase" },
+                  { label: "Ownership", value: "Your code" },
+                ].map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="rounded-2xl border border-ink/10 bg-card p-4"
+                  >
+                    <p className="text-[11px] font-medium text-muted">
+                      {stat.label}
+                    </p>
+                    <p className="mt-1 text-sm font-bold text-ink">
+                      {stat.value}
+                    </p>
+                  </div>
+                ))}
               </div>
 
-              <div className="animate-fade-up-delay-3 mt-9 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#e5edf8] pt-6 text-xs text-[#4b5870]">
-                <span className="font-semibold text-[#0b1221]">
-                  Replies within 1 business day
-                </span>
-                <span aria-hidden="true" className="text-[#cbd5e1]">&bull;</span>
-                <span>Colombo-based &middot; Local &amp; International</span>
-                <span aria-hidden="true" className="text-[#cbd5e1]">&bull;</span>
-                <a
-                  href={siteConfig.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-[#2563eb] hover:underline"
+              <div className="animate-fade-up-delay-3 mt-7">
+                <Link
+                  href="#services"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink underline decoration-ink/35 underline-offset-4 transition-colors hover:decoration-ink"
                 >
-                  Chat on WhatsApp
-                </a>
+                  <span>Explore our work &amp; services</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </Link>
               </div>
             </div>
 
-            {/* Laptop + Responsive Studio Visual */}
-            <div className="animate-fade-up-delay-2 lg:col-span-6">
-              <div className="relative">
-                <div className="overflow-hidden rounded-[1.75rem] border border-[#dce6f5] bg-white shadow-[0_24px_60px_-15px_rgba(37,99,235,0.16)]">
-                  <Image
-                    src="/images/hero-laptop.jpg"
-                    alt="Sevens Solutions studio laptop displaying modern web product interface"
-                    width={1200}
-                    height={800}
-                    priority
-                    className="h-auto w-full object-cover"
-                  />
-                </div>
-
-                {/* Floating Verified Commitment Card */}
-                <div className="absolute -top-4 right-4 hidden rounded-2xl border border-[#dce6f5] bg-white/95 px-4 py-3 shadow-[0_14px_30px_rgba(11,18,33,0.1)] backdrop-blur-sm sm:block">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#2563eb]">
-                    Built for Speed
-                  </p>
-                  <p className="mt-0.5 text-sm font-bold text-[#0b1221]">
-                    SEO &amp; Mobile-First
-                  </p>
-                </div>
-              </div>
+            <div className="animate-fade-up-delay-2 lg:col-span-5">
+              <HeroLeadForm />
             </div>
           </div>
         </Container>
       </section>
 
-      {/* Centered "Our Solutions" 3x2 Soft White Card Grid */}
-      <Section tone="white" id="services">
+      {/* 2. Dark Charcoal Tech Strip */}
+      <div className="border-y border-white/10 bg-ink py-4 text-on-dark">
         <Container>
-          <SectionHeader
-            align="center"
-            eyebrow="Our Solutions"
-            title="Everything you need to grow online."
-            description="Practical websites, online stores, and custom business software built for reliability."
-          />
-
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {homeServicesOverview.map((service) => (
-              <Link
-                key={service.slug}
-                href={service.href}
-                className="soft-card soft-card-hover group flex h-full flex-col p-7"
-              >
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#eff6ff] text-[#2563eb] transition-colors duration-200 group-hover:bg-[#2563eb] group-hover:text-white">
-                  {serviceIcons[service.slug]}
-                </div>
-                <h3 className="mt-5 text-base font-bold text-[#0b1221] transition-colors group-hover:text-[#2563eb]">
-                  {service.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#4b5870]">
-                  {service.shortDescription}
-                </p>
-              </Link>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      {/* Split "Why Choose Us" Section */}
-      <Section tone="subtle" id="why-us">
-        <Container>
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-5">
-              <SectionHeader
-                eyebrow="Why Choose Us"
-                title="Ideas we've turned into reliable digital products."
-                description="From growing Sri Lankan companies to established brands, we build websites and software focused on measurable business outcomes."
-              />
-
-              <ul className="mt-7 space-y-3.5 text-sm font-medium text-[#0b1221]">
-                {whyChooseBullets.map((item) => (
-                  <li key={item} className="flex items-center gap-3">
-                    <span
-                      aria-hidden="true"
-                      className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2563eb] text-white"
-                    >
-                      <svg className="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
-                        <path
-                          fillRule="evenodd"
-                          d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
-                          clipRule="evenodd"
-                        />
-                      </svg>
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-8">
-                <Button href="/about" variant="primary" size="md">
-                  <span>Learn More</span>
-                  <span aria-hidden="true">&rarr;</span>
-                </Button>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7">
-              <div className="relative overflow-hidden rounded-[1.75rem] border border-[#dce6f5] bg-white p-3 shadow-[0_20px_50px_-15px_rgba(37,99,235,0.12)]">
-                <div className="overflow-hidden rounded-[1.25rem]">
-                  <Image
-                    src="/images/work-dashboard.jpg"
-                    alt="Custom business management dashboard engineered by Sevens Solutions"
-                    width={960}
-                    height={640}
-                    className="h-auto w-full object-cover"
-                  />
-                </div>
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 px-2 pb-1">
-                  <div className="flex flex-wrap gap-2">
-                    {verifiedPlatforms.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-full bg-[#eff6ff] px-3 py-1 text-xs font-medium text-[#2563eb]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  <span className="text-xs font-semibold text-[#0b1221]">
-                    Sri Lanka &amp; Global
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </Section>
-
-      {/* Centered "Our Work" 3-Column Showcase */}
-      <Section tone="white" id="projects">
-        <Container>
-          <SectionHeader
-            align="center"
-            eyebrow="Our Work"
-            title="Ideas we've turned into products."
-            description="Sample architectures demonstrating how we build tourism portals, online stores, and operations dashboards."
-          />
-
-          <div className="mt-14 grid gap-7 md:grid-cols-3">
-            {featuredProjects.map((project) => {
-              const thumb = projectThumbnails[project.slug];
-              return (
-                <Link
-                  key={project.slug}
-                  href={`/portfolio/${project.slug}`}
-                  className="soft-card soft-card-hover group flex h-full flex-col overflow-hidden p-3"
-                >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#eff6ff]">
-                    {thumb ? (
-                      <Image
-                        src={thumb}
-                        alt={project.title}
-                        width={640}
-                        height={400}
-                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                      />
-                    ) : (
-                      <RetailMockup />
-                    )}
-                  </div>
-
-                  <div className="flex flex-1 items-center justify-between gap-3 px-2 pb-2 pt-4">
-                    <div>
-                      <h3 className="text-sm font-bold text-[#0b1221] transition-colors group-hover:text-[#2563eb]">
-                        {project.title}
-                      </h3>
-                      <p className="mt-0.5 text-xs text-[#748299]">
-                        {project.industry} &middot; {project.category}
-                      </p>
-                    </div>
-                    <span
-                      aria-hidden="true"
-                      className="shrink-0 text-sm text-[#2563eb] transition-transform duration-200 group-hover:translate-x-1"
-                    >
-                      &rarr;
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-
-          {/* 4-Column Factual Delivery Commitments Bar */}
-          <div className="mt-14 rounded-2xl border border-[#dbeafe] bg-[#f4f8ff] px-6 py-8 sm:px-10">
-            <div className="grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-[#dbeafe]">
-              {deliveryHighlights.map((item) => (
-                <div key={item.label} className="px-4">
-                  <p className="text-2xl font-bold tracking-tight text-[#0b1221]">
-                    {item.value}
-                  </p>
-                  <p className="mt-1 text-xs font-medium text-[#4b5870]">
-                    {item.label}
-                  </p>
-                </div>
+          <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+            <span className="text-xs font-medium text-on-dark-subtle">
+              We build and support:
+            </span>
+            <div className="flex flex-wrap items-center gap-x-7 gap-y-2 text-xs font-semibold tracking-wide text-on-dark sm:text-sm">
+              {verifiedPlatforms.map((platform) => (
+                <span key={platform}>{platform}</span>
               ))}
             </div>
           </div>
         </Container>
-      </Section>
+      </div>
 
-      {/* Process */}
-      <ProcessSteps tone="subtle" />
-
-      {/* Lead-Generative Inline Estimate Section */}
-      <Section tone="white" id="quick-estimate">
+      {/* 3. Services Section on Warm Cream */}
+      <section className="bg-page py-20 sm:py-24" id="services">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-5">
-              <SectionHeader
-                eyebrow="Free Consultation"
-                title="Request a project estimate."
-                description="Tell us what you want to build. We review your scope, reply within one business day, and share a clear milestone proposal."
-              />
+          <Reveal>
+            <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-body">
+                  Services
+                </p>
+                <h2 className="mt-2 text-3xl font-bold tracking-[-0.025em] text-ink sm:text-4xl">
+                  Everything you need to grow online.
+                </h2>
+              </div>
+              <Link
+                href="/website-development"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors hover:text-forest"
+              >
+                <span>All services</span>
+                <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </div>
+          </Reveal>
 
-              {approvedTestimonials.length > 0 ? (
-                <div className="soft-card mt-8 p-6">
-                  <p className="text-sm italic leading-relaxed text-[#4b5870]">
-                    &ldquo;{approvedTestimonials[0].quote}&rdquo;
-                  </p>
-                  <p className="mt-3 text-xs font-semibold text-[#0b1221]">
-                    {approvedTestimonials[0].author} &middot;{" "}
-                    {approvedTestimonials[0].company}
-                  </p>
-                </div>
-              ) : (
-                <div className="mt-8 space-y-3 border-t border-[#e5edf8] pt-6 text-sm text-[#4b5870]">
-                  <p className="font-semibold text-[#0b1221]">
-                    Prefer a quick chat first?
-                  </p>
-                  <div className="flex flex-wrap gap-3">
-                    <Button
-                      href={siteConfig.whatsappUrl}
-                      external
-                      variant="outline-dark"
-                      size="sm"
-                      trackingType="whatsapp"
-                      trackingSource="home_estimate_section"
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {homeServicesOverview.map((service, idx) => {
+              const isAmber = idx % 2 === 1;
+              return (
+                <Reveal key={service.slug} delayMs={idx * 55}>
+                  <Link
+                    href={service.href}
+                    className="soft-card-hover flex h-full flex-col rounded-2xl border border-ink/10 bg-card p-6"
+                  >
+                    <div
+                      className={`flex h-10 w-10 items-center justify-center rounded-xl ${
+                        isAmber
+                          ? "bg-accent-tint text-accent-tint-text"
+                          : "bg-pill text-forest"
+                      }`}
                     >
-                      Chat on WhatsApp
-                    </Button>
-                    <Link
-                      href="/industries"
-                      className="inline-flex items-center px-3 py-2 text-sm font-semibold text-[#2563eb] hover:underline"
+                      {serviceIcons[service.slug]}
+                    </div>
+                    <h3 className="mt-5 text-base font-bold tracking-tight text-ink">
+                      {service.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-body">
+                      {service.shortDescription}
+                    </p>
+                  </Link>
+                </Reveal>
+              );
+            })}
+          </div>
+        </Container>
+      </section>
+
+      {/* 4. Portfolio Section on Warm Sand */}
+      <section className="bg-alt py-20 sm:py-24" id="portfolio">
+        <Container>
+          <Reveal>
+            <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+              <div className="max-w-xl">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-body">
+                  Our Work
+                </p>
+                <h2 className="mt-2 text-3xl font-bold tracking-[-0.025em] text-ink sm:text-4xl">
+                  Ideas we&apos;ve turned into products.
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-body sm:text-base">
+                  Sample architectures showing how we approach business websites,
+                  e-commerce, and custom web applications.
+                </p>
+              </div>
+              <Link
+                href="/portfolio"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink underline decoration-ink/35 underline-offset-4 transition-colors hover:decoration-ink"
+              >
+                <span>View portfolio</span>
+                <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </div>
+          </Reveal>
+
+          <div className="mt-12 grid gap-7 md:grid-cols-3">
+            {featuredProjects.map((project, idx) => {
+              const thumb = projectThumbnails[project.slug];
+              const frameBg =
+                projectFrameBackgrounds[idx % projectFrameBackgrounds.length];
+              return (
+                <Reveal key={project.slug} delayMs={idx * 70}>
+                  <Link
+                    href={`/portfolio/${project.slug}`}
+                    className="group block h-full"
+                  >
+                    <div
+                      className={`flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl p-5 transition-transform duration-300 group-hover:-translate-y-1 ${frameBg}`}
                     >
-                      Browse Industries &rarr;
-                    </Link>
-                  </div>
-                </div>
-              )}
+                      {thumb ? (
+                        <div className="relative h-full w-full overflow-hidden rounded-xl border border-black/10 bg-white shadow-md">
+                          <Image
+                            src={thumb}
+                            alt={project.title}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 33vw"
+                            className="object-cover"
+                          />
+                        </div>
+                      ) : (
+                        <div className="flex h-full w-full flex-col justify-between rounded-xl border border-black/10 bg-card p-4 shadow-md">
+                          <div className="flex items-center justify-between border-b border-ink/10 pb-2 text-[10px] font-semibold text-ink">
+                            <span>{project.industry}</span>
+                            <span className="rounded-full bg-pill px-2 py-0.5 text-forest">
+                              Sample Build
+                            </span>
+                          </div>
+                          <div className="my-auto grid grid-cols-2 gap-2.5 pt-3">
+                            <div className="rounded-lg bg-forest p-3 text-on-dark">
+                              <div className="text-[10px] text-on-dark-muted">
+                                Conversion
+                              </div>
+                              <div className="mt-1 text-xs font-bold">
+                                Mobile-First
+                              </div>
+                            </div>
+                            <div className="rounded-lg bg-page p-3 text-ink">
+                              <div className="text-[10px] text-muted">
+                                Stack
+                              </div>
+                              <div className="mt-1 text-xs font-bold">
+                                Next.js + API
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.08em] text-body">
+                      {project.category} &middot; {project.industry}
+                    </p>
+                    <h3 className="mt-1.5 text-base font-bold tracking-tight text-ink transition-colors group-hover:text-forest">
+                      {project.title}
+                    </h3>
+                  </Link>
+                </Reveal>
+              );
+            })}
+          </div>
+        </Container>
+      </section>
+
+      {/* 5. Deep Forest Green 7-Step Process Section */}
+      <ProcessSteps tone="dark" />
+
+      {/* 6. Why Sevens Solutions / Engineering Standards on Warm Cream */}
+      <section className="bg-page py-20 sm:py-24" id="why-us">
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-body">
+                {testimonial ? "Client Testimonials" : "Why Sevens Solutions"}
+              </p>
+              <h2 className="mt-2 text-3xl font-bold tracking-[-0.025em] text-ink sm:text-4xl">
+                {testimonial
+                  ? "What our clients say."
+                  : "Quiet, reliable engineering."}
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-body sm:text-base">
+                {testimonial
+                  ? "Verified feedback from businesses we have partnered with."
+                  : "We focus on clean software, honest timelines, and systems that keep working long after launch."}
+              </p>
+              <div className="mt-6">
+                <Link
+                  href="/about"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink underline decoration-ink/35 underline-offset-4 transition-colors hover:decoration-ink"
+                >
+                  <span>About us</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </Link>
+              </div>
             </div>
 
             <div className="lg:col-span-7">
-              <HeroLeadForm />
+              {testimonial ? (
+                <blockquote className="rounded-2xl border border-ink/10 bg-card p-8 sm:p-10">
+                  <p className="text-lg leading-relaxed text-ink">
+                    &ldquo;{testimonial.quote}&rdquo;
+                  </p>
+                  <footer className="mt-6 text-sm font-semibold text-ink">
+                    {testimonial.author}{" "}
+                    <span className="font-normal text-body">
+                      &middot; {testimonial.role}, {testimonial.company}
+                    </span>
+                  </footer>
+                </blockquote>
+              ) : (
+                <div className="grid gap-5 sm:grid-cols-2">
+                  {engineeringPillars.map((pillar, idx) => (
+                    <Reveal key={pillar.title} delayMs={idx * 60}>
+                      <div className="h-full rounded-2xl border border-ink/10 bg-card p-6">
+                        <h3 className="text-base font-bold tracking-tight text-ink">
+                          {pillar.title}
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-body">
+                          {pillar.description}
+                        </p>
+                      </div>
+                    </Reveal>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </Container>
-      </Section>
+      </section>
 
-      {/* Dark Navy-to-Cobalt Rounded CTA Banner */}
+      {/* 7. Centered Marigold Amber CTA Card */}
       <CtaBanner
-        title="Let's build something great together."
-        description="Get a free consultation and take the first step towards stronger online growth."
-        primaryLabel="Get a Free Quote"
-        trackingSource="home_final_cta"
+        title="Have a project in mind?"
+        description="Tell us a little about your goals and timeline. We reply within one business day."
+        primaryLabel="Start a project"
+        primaryHref="/contact"
       />
     </>
   );

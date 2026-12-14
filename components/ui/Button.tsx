@@ -4,7 +4,14 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { trackConsultationClick, trackWhatsAppClick } from "@/lib/analytics";
 
-type ButtonVariant = "primary" | "secondary" | "outline-dark" | "outline-light" | "ghost";
+type ButtonVariant =
+  | "primary"
+  | "amber"
+  | "secondary"
+  | "outline-orange"
+  | "outline-dark"
+  | "outline-light"
+  | "ghost";
 type ButtonSize = "sm" | "md" | "lg";
 
 interface ButtonProps {
@@ -24,21 +31,25 @@ interface ButtonProps {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#2563eb] text-white hover:bg-[#1d4ed8] border border-transparent shadow-[0_8px_20px_rgba(37,99,235,0.28)] hover:shadow-[0_12px_26px_rgba(37,99,235,0.34)]",
+    "bg-ink text-on-dark hover:bg-forest border border-transparent shadow-xs",
+  amber:
+    "bg-accent text-on-accent hover:bg-accent-hover border border-transparent shadow-xs font-semibold",
   secondary:
-    "bg-[#0b1221] text-white hover:bg-[#172554] border border-transparent shadow-[0_6px_18px_rgba(11,18,33,0.16)]",
+    "bg-forest text-on-dark hover:bg-ink border border-transparent",
+  "outline-orange":
+    "bg-card text-forest border border-forest/25 hover:bg-pill/50 hover:border-forest",
   "outline-dark":
-    "bg-white text-[#0b1221] border border-[#dce6f5] hover:border-[#2563eb] hover:text-[#2563eb]",
+    "bg-card text-ink border border-ink/20 hover:border-ink hover:bg-white",
   "outline-light":
-    "bg-white text-[#0b1221] border border-transparent hover:bg-[#eff6ff] shadow-sm",
+    "bg-white/5 text-on-dark border border-white/25 hover:border-white hover:bg-white/10",
   ghost:
-    "bg-transparent text-[#0b1221] hover:text-[#2563eb] border border-transparent",
+    "bg-transparent text-body hover:text-ink border border-transparent",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
   sm: "px-5 py-2 text-xs sm:text-sm",
   md: "px-6 py-2.5 text-sm",
-  lg: "px-7 py-3.5 text-sm sm:text-base",
+  lg: "px-7 py-3 text-sm sm:text-base",
 };
 
 export function Button({
@@ -55,7 +66,7 @@ export function Button({
   trackingType,
   ariaLabel,
 }: ButtonProps) {
-  const classes = `inline-flex min-h-11 items-center justify-center gap-2 rounded-full font-medium tracking-tight transition-all duration-200 ease-out hover:-translate-y-px active:translate-y-0 active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb] disabled:opacity-50 disabled:cursor-not-allowed ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
+  const classes = `inline-flex min-h-11 items-center justify-center gap-2 rounded-full font-medium tracking-tight transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50 disabled:cursor-not-allowed ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
 
   const handleTracking = () => {
     if (trackingType === "consultation" && trackingSource) {

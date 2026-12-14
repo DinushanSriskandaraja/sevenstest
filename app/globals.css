@@ -1,63 +1,60 @@
 @import "tailwindcss";
-
-:root {
-  --brand-primary: #2563eb;
-  --brand-primary-hover: #1d4ed8;
-  --brand-primary-tint: #eff6ff;
-  --brand-navy: #0b1221;
-  --brand-navy-secondary: #172554;
-  --brand-white: #ffffff;
-  --surface-subtle: #f6f9ff;
-  --surface-muted: #eff6ff;
-  --border-light: #e5edf8;
-  --border-dark: #1e293b;
-  --text-primary: #0b1221;
-  --text-secondary: #4b5870;
-  --text-muted: #748299;
-}
+@import "./theme.css";
 
 @theme inline {
-  --color-brand: var(--brand-primary);
-  --color-brand-hover: var(--brand-primary-hover);
-  --color-brand-tint: var(--brand-primary-tint);
-  --color-dark: var(--brand-navy);
-  --color-dark-secondary: var(--brand-navy-secondary);
-  --color-surface-subtle: var(--surface-subtle);
-  --color-surface-muted: var(--surface-muted);
-  --color-border-light: var(--border-light);
-  --color-border-dark: var(--border-dark);
+  --color-page: var(--bg-page);
+  --color-alt: var(--bg-alt);
+  --color-card: var(--bg-card);
+  --color-pill: var(--bg-pill);
+  --color-pill-text: var(--bg-pill-text);
+  --color-forest: var(--surface-primary);
+  --color-ink: var(--surface-dark);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-tint: var(--accent-tint);
+  --color-accent-tint-text: var(--accent-tint-text);
+  --color-main: var(--text-main);
+  --color-body: var(--text-body);
+  --color-muted: var(--text-muted);
+  --color-on-dark: var(--text-on-dark);
+  --color-on-dark-muted: var(--text-on-dark-muted);
+  --color-on-dark-subtle: var(--text-on-dark-subtle);
+  --color-on-accent: var(--text-on-accent);
+  --color-line: var(--border-subtle);
+  --color-frame-soft: var(--frame-soft);
   --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
 }
 
 body {
-  background-color: var(--brand-white);
-  color: var(--text-primary);
+  background-color: var(--bg-page);
+  color: var(--text-main);
   font-family: var(--font-sans);
-  line-height: 1.65;
-  letter-spacing: -0.005em;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background-color: #dbeafe;
-  color: #1d4ed8;
+  background-color: var(--accent-tint);
+  color: var(--text-main);
 }
 
 :focus-visible {
-  outline: 2px solid var(--brand-primary);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -67,57 +64,75 @@ body {
 @keyframes dropdownIn {
   from {
     opacity: 0;
-    transform: translateY(6px) scale(0.985);
+    transform: translateY(4px);
   }
+
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 .animate-fade-up {
-  animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-fade-up-delay-1 {
-  animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+  animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
 }
 
 .animate-fade-up-delay-2 {
-  animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+  animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
 
 .animate-fade-up-delay-3 {
-  animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+  animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
 }
 
 .animate-dropdown {
-  animation: dropdownIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: dropdownIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .soft-card {
-  border-radius: 1.125rem;
-  border: 1px solid #e9f0fa;
-  background-color: #ffffff;
-  box-shadow: 0 8px 30px rgba(37, 99, 235, 0.045);
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-card);
+  box-shadow: 0 1px 2px rgba(16, 32, 30, 0.04);
+}
+
+@keyframes linePulse {
+  0% {
+    stroke-dashoffset: 1600;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-line-draw {
+  stroke-dasharray: 1600;
+  stroke-dashoffset: 1600;
+  animation: linePulse 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .soft-card-hover {
-  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.26s ease;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .soft-card-hover:hover {
   transform: translateY(-2px);
-  border-color: #bfdbfe;
-  box-shadow: 0 16px 38px -10px rgba(37, 99, 235, 0.12);
+  border-color: var(--border-strong);
+  box-shadow: 0 14px 32px -14px rgba(16, 32, 30, 0.12);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+
   *,
   *::before,
   *::after {

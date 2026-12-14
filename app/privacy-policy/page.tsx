@@ -33,11 +33,11 @@ export default function PrivacyPolicyPage() {
 
       <Section tone="white">
         <Container>
-          <div className="mx-auto max-w-3xl space-y-8 text-sm leading-relaxed text-[#525252] sm:text-base">
-            <p className="text-xs text-[#737373]">Last updated: December 2026</p>
+          <div className="mx-auto max-w-3xl space-y-8 text-sm leading-relaxed text-body sm:text-base">
+            <p className="text-xs text-muted">Last updated: December 2026</p>
 
             <section>
-              <h2 className="text-xl font-bold text-[#161616]">
+              <h2 className="text-xl font-bold text-ink">
                 1. Who We Are
               </h2>
               <p className="mt-2">
@@ -47,7 +47,7 @@ export default function PrivacyPolicyPage() {
                 contact us regarding privacy matters at{" "}
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="text-[#ed4716] underline"
+                  className="text-forest underline"
                 >
                   {siteConfig.email}
                 </a>
@@ -56,7 +56,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-[#161616]">
+              <h2 className="text-xl font-bold text-ink">
                 2. Information We Collect
               </h2>
               <p className="mt-2">
@@ -70,7 +70,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-[#161616]">
+              <h2 className="text-xl font-bold text-ink">
                 3. How We Use Your Information
               </h2>
               <ul className="mt-2 list-disc space-y-1.5 pl-5">
@@ -85,7 +85,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-[#161616]">
+              <h2 className="text-xl font-bold text-ink">
                 4. Legal Framework &amp; Consent
               </h2>
               <p className="mt-2">
@@ -98,7 +98,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-[#161616]">
+              <h2 className="text-xl font-bold text-ink">
                 5. Data Retention &amp; Your Rights
               </h2>
               <p className="mt-2">
@@ -108,12 +108,12 @@ export default function PrivacyPolicyPage() {
                 any time by emailing{" "}
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="text-[#ed4716] underline"
+                  className="text-forest underline"
                 >
                   {siteConfig.email}
                 </a>
                 . For details on cookies, see our{" "}
-                <Link href="/cookie-policy" className="text-[#ed4716] underline">
+                <Link href="/cookie-policy" className="text-forest underline">
                   Cookie Policy
                 </Link>
                 .

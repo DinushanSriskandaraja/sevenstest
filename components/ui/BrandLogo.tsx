@@ -1,42 +1,35 @@
 export function BrandLogo({ dark = false }: { dark?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-2.5">
-      <svg
-        aria-hidden="true"
-        width="28"
-        height="28"
-        viewBox="0 0 28 28"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="shrink-0"
-      >
-        <path
-          d="M5 6.5C5 5.67157 5.67157 5 6.5 5H22.2C23.09 5 23.62 5.99 23.12 6.73L13.1 22.1C12.78 22.59 12.1 22.72 11.62 22.39L8.9 20.52C8.44 20.2 8.31 19.57 8.62 19.1L15.1 9.5H6.5C5.67157 9.5 5 8.82843 5 8V6.5Z"
-          fill="url(#sevensCobaltGrad)"
-        />
-        <defs>
-          <linearGradient
-            id="sevensCobaltGrad"
-            x1="5"
-            y1="5"
-            x2="23"
-            y2="23"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop stopColor="#2563EB" />
-            <stop offset="1" stopColor="#60A5FA" />
-          </linearGradient>
-        </defs>
-      </svg>
+    <span className="inline-flex items-center gap-2.5 select-none">
+      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent text-on-accent shadow-xs">
+        <svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M5 6.5H18.5L10.5 19.5"
+            stroke="currentColor"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </span>
       <span
         className={`flex flex-col leading-none ${
-          dark ? "text-white" : "text-[#0b1221]"
+          dark ? "text-on-dark" : "text-ink"
         }`}
       >
-        <span className="text-[15px] font-bold tracking-tight">Sevens</span>
+        <span className="text-[13px] font-bold tracking-[0.04em]">
+          Sevens
+        </span>
         <span
-          className={`text-[11px] font-medium tracking-wide ${
-            dark ? "text-slate-400" : "text-[#4b5870]"
+          className={`text-[10px] font-medium tracking-[0.08em] ${
+            dark ? "text-on-dark-muted" : "text-body"
           }`}
         >
           Solutions

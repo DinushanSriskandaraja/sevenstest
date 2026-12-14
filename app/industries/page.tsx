@@ -45,21 +45,21 @@ export default function IndustriesPage() {
               <Reveal key={ind.slug} delayMs={idx * 70}>
                 <article className="soft-card soft-card-hover group flex h-full flex-col justify-between p-6 sm:p-8">
                   <div>
-                    <span className="inline-block rounded-full bg-[#eef2ff] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4361ee]">
+                    <span className="inline-block rounded-[6px] border border-ink/[0.08] bg-card px-2.5 py-1 text-xs font-medium text-forest">
                       {ind.primaryKeyword}
                     </span>
-                    <h2 className="mt-4 text-2xl font-semibold tracking-tight text-[#0b1221]">
+                    <h2 className="mt-4 text-2xl font-semibold tracking-tight text-ink">
                       {ind.name}
                     </h2>
-                    <p className="mt-3 text-sm leading-relaxed text-[#526075] sm:text-base">
+                    <p className="mt-3 text-sm leading-relaxed text-body sm:text-base">
                       {ind.shortDescription}
                     </p>
-                    <ul className="mt-5 space-y-2 border-t border-[#edf1f7] pt-4 text-sm text-[#526075]">
+                    <ul className="mt-5 space-y-2 border-t border-line pt-4 text-sm text-body">
                       {ind.features.slice(0, 3).map((feat) => (
                         <li key={feat} className="flex items-start gap-2.5">
                           <span
                             aria-hidden="true"
-                            className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#4361ee]"
+                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-[2px] bg-forest"
                           />
                           <span>{feat}</span>
                         </li>
@@ -70,7 +70,7 @@ export default function IndustriesPage() {
                   <div className="mt-6">
                     <Link
                       href={ind.path}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0b1221] transition-colors group-hover:text-[#4361ee]"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-ink transition-colors group-hover:text-forest"
                     >
                       <span>Explore {ind.name} solutions</span>
                       <span className="transition-transform duration-200 group-hover:translate-x-1">

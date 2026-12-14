@@ -68,7 +68,7 @@ export default function AboutPage() {
                 eyebrow="Who We Are"
                 title="Practical Engineering for Local and International Businesses"
               />
-              <div className="mt-5 space-y-4 text-base leading-relaxed text-[#526075]">
+              <div className="mt-5 space-y-4 text-base leading-relaxed text-body">
                 <p>
                   Businesses today rely on their digital presence for two
                   critical outcomes: earning customer trust and running daily
@@ -87,20 +87,20 @@ export default function AboutPage() {
 
             <Reveal delayMs={100} className="space-y-5 lg:col-span-6">
               <div className="soft-card p-6 sm:p-7">
-                <h2 className="text-base font-semibold text-[#0b1221]">
+                <h2 className="text-base font-semibold text-ink">
                   Our Mission
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#526075] sm:text-base">
+                <p className="mt-2 text-sm leading-relaxed text-body sm:text-base">
                   To help businesses establish a stronger digital presence,
                   improve customer experiences, and streamline operations through
                   professionally engineered websites and custom software.
                 </p>
               </div>
               <div className="soft-card p-6 sm:p-7">
-                <h2 className="text-base font-semibold text-[#0b1221]">
+                <h2 className="text-base font-semibold text-ink">
                   Our Vision
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#526075] sm:text-base">
+                <p className="mt-2 text-sm leading-relaxed text-body sm:text-base">
                   To be a trusted long-term technology partner for Sri Lankan
                   and international organisations seeking dependable, transparent
                   software delivery.
@@ -125,10 +125,10 @@ export default function AboutPage() {
             {values.map((val, idx) => (
               <Reveal key={val.title} delayMs={idx * 70}>
                 <div className="soft-card soft-card-hover h-full p-6">
-                  <h3 className="text-base font-semibold text-[#0b1221]">
+                  <h3 className="text-base font-semibold text-ink">
                     {val.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#526075]">
+                  <p className="mt-2 text-sm leading-relaxed text-body">
                     {val.description}
                   </p>
                 </div>

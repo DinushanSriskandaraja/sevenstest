@@ -57,10 +57,10 @@ export function IndustryPageTemplate({
             {industry.challenges.map((item, idx) => (
               <Reveal key={item.title} delayMs={idx * 70}>
                 <div className="soft-card soft-card-hover h-full p-6">
-                  <h3 className="text-base font-semibold text-[#0b1221]">
+                  <h3 className="text-base font-bold text-ink">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#526075]">
+                  <p className="mt-2 text-sm leading-relaxed text-body">
                     {item.description}
                   </p>
                 </div>
@@ -83,13 +83,13 @@ export function IndustryPageTemplate({
             {industry.solutions.map((item, idx) => (
               <Reveal key={item.title} delayMs={idx * 70}>
                 <div className="soft-card soft-card-hover h-full p-6">
-                  <div className="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#eef2ff] text-xs font-semibold text-[#4361ee]">
+                  <div className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-theme-pill font-mono text-xs font-semibold text-forest">
                     0{idx + 1}
                   </div>
-                  <h3 className="text-base font-semibold text-[#0b1221]">
+                  <h3 className="text-base font-bold text-ink">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#526075]">
+                  <p className="mt-2 text-sm leading-relaxed text-body">
                     {item.description}
                   </p>
                 </div>
@@ -111,11 +111,11 @@ export function IndustryPageTemplate({
                 {industry.features.map((feat) => (
                   <li
                     key={feat}
-                    className="soft-card flex items-start gap-3 px-4 py-3.5 text-sm text-[#0b1221]"
+                    className="soft-card flex items-start gap-3 px-4 py-3.5 text-sm text-ink"
                   >
                     <span
                       aria-hidden="true"
-                      className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#4361ee]"
+                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-theme-accent"
                     />
                     <span>{feat}</span>
                   </li>
@@ -124,20 +124,20 @@ export function IndustryPageTemplate({
             </Reveal>
 
             <Reveal delayMs={100} className="lg:col-span-6">
-              <div className="soft-card p-6 sm:p-8">
-                <span className="inline-block rounded-full bg-[#eef2ff] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4361ee]">
+              <div className="rounded-3xl bg-forest p-6 text-theme-on-dark sm:p-8">
+                <span className="inline-block rounded-full bg-theme-accent px-3 py-1 text-xs font-semibold text-ink">
                   {industry.exampleSummary.label}
                 </span>
-                <h3 className="mt-3 text-xl font-semibold text-[#0b1221]">
+                <h3 className="mt-4 text-xl font-bold text-theme-on-dark">
                   {industry.exampleSummary.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#526075]">
+                <p className="mt-2 text-sm leading-relaxed text-theme-on-dark-muted">
                   {industry.exampleSummary.description}
                 </p>
-                <ul className="mt-5 space-y-2.5 border-t border-[#edf1f7] pt-4 text-sm text-[#0b1221]">
+                <ul className="mt-5 space-y-2.5 border-t border-white/15 pt-4 text-sm text-theme-on-dark">
                   {industry.exampleSummary.outcomes.map((outcome) => (
                     <li key={outcome} className="flex items-start gap-2.5">
-                      <svg aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[#4361ee]" viewBox="0 0 20 20" fill="currentColor">
+                      <svg aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-theme-accent" viewBox="0 0 20 20" fill="currentColor">
                         <path
                           fillRule="evenodd"
                           d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"

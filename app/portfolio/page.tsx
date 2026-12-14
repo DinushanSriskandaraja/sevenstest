@@ -53,7 +53,7 @@ export default function PortfolioPage() {
                 <Reveal key={project.slug} delayMs={idx * 70}>
                   <article className="soft-card soft-card-hover group flex h-full flex-col overflow-hidden">
                     {thumb ? (
-                      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#eef2f7]">
+                      <div className="relative aspect-[16/9] w-full overflow-hidden bg-alt">
                         <Image
                           src={thumb}
                           alt={project.title}
@@ -67,28 +67,28 @@ export default function PortfolioPage() {
                     <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
                       <div>
                         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                          <span className="rounded-full bg-[#eef2ff] px-3 py-1 font-medium text-[#4361ee]">
+                          <span className="rounded-[6px] border border-ink/[0.08] bg-card px-2.5 py-1 font-medium text-forest">
                             {project.industry}
                           </span>
-                          <span className="text-[#7c899d]">{project.category}</span>
+                          <span className="text-ink-subtle">{project.category}</span>
                         </div>
 
-                        <h2 className="mt-4 text-xl font-semibold tracking-tight text-[#0b1221] sm:text-2xl">
+                        <h2 className="mt-4 text-xl font-semibold tracking-tight text-ink sm:text-2xl">
                           {project.title}
                         </h2>
-                        <p className="mt-2 text-sm leading-relaxed text-[#526075]">
+                        <p className="mt-2 text-sm leading-relaxed text-body">
                           {project.summary}
                         </p>
 
-                        <div className="mt-4 space-y-2 text-sm text-[#526075]">
+                        <div className="mt-4 space-y-2 text-sm text-body">
                           <p>
-                            <strong className="font-medium text-[#0b1221]">
+                            <strong className="font-medium text-ink">
                               Challenge:
                             </strong>{" "}
                             {project.challenge}
                           </p>
                           <p>
-                            <strong className="font-medium text-[#0b1221]">
+                            <strong className="font-medium text-ink">
                               Solution:
                             </strong>{" "}
                             {project.solution}
@@ -99,7 +99,7 @@ export default function PortfolioPage() {
                           {project.technologies.map((tech) => (
                             <span
                               key={tech}
-                              className="rounded-full border border-[#e7ecf3] bg-[#f7f9fc] px-2.5 py-0.5 text-xs text-[#526075]"
+                              className="rounded-full border border-line bg-pill px-2.5 py-0.5 text-xs text-body"
                             >
                               {tech}
                             </span>
@@ -107,10 +107,10 @@ export default function PortfolioPage() {
                         </div>
                       </div>
 
-                      <div className="mt-6 border-t border-[#edf1f7] pt-4">
+                      <div className="mt-6 border-t border-line pt-4">
                         <Link
                           href={`/portfolio/${project.slug}`}
-                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0b1221] transition-colors group-hover:text-[#4361ee]"
+                          className="inline-flex items-center gap-1.5 text-sm font-medium text-ink transition-colors group-hover:text-forest"
                         >
                           <span>View full case study</span>
                           <span className="transition-transform duration-200 group-hover:translate-x-1">

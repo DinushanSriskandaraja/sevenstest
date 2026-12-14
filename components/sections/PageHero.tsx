@@ -29,22 +29,22 @@ export function PageHero({
   trackingSource = "page_hero",
 }: PageHeroProps) {
   return (
-    <section className="border-b border-[#eef1f6] bg-white pb-20 pt-16 sm:pb-24 sm:pt-20 lg:pb-28 lg:pt-24">
+    <section className="border-b border-line bg-theme-bg pb-16 pt-12 sm:pb-20 sm:pt-16 lg:pb-24 lg:pt-20">
       <Container>
         {breadcrumbs ? <Breadcrumbs items={breadcrumbs} /> : null}
 
         <div className="mt-6 max-w-3xl">
-          <p className="animate-fade-up inline-flex items-center gap-2 rounded-full bg-[#eff6ff] px-3.5 py-1 text-xs font-semibold text-[#2563eb]">
-            {eyebrow}
-          </p>
-          <h1 className="animate-fade-up-delay-1 mt-4 text-4xl font-semibold tracking-[-0.03em] text-[#0b1221] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
+          <div className="animate-fade-up inline-flex items-center rounded-full bg-theme-pill px-3.5 py-1.5 text-xs font-medium text-forest">
+            <span>{eyebrow}</span>
+          </div>
+          <h1 className="animate-fade-up-delay-1 mt-5 text-3xl font-bold tracking-[-0.03em] text-ink sm:text-5xl lg:leading-[1.08]">
             {title}
           </h1>
-          <p className="animate-fade-up-delay-2 mt-6 max-w-2xl text-lg leading-relaxed text-[#5b6779]">
+          <p className="animate-fade-up-delay-2 mt-5 max-w-2xl text-base leading-relaxed text-body sm:text-lg">
             {description}
           </p>
 
-          <div className="animate-fade-up-delay-3 mt-10 flex flex-wrap items-center gap-3">
+          <div className="animate-fade-up-delay-3 mt-9 flex flex-wrap items-center gap-3">
             <Button
               href={primaryCtaHref}
               variant="primary"
@@ -57,14 +57,14 @@ export function PageHero({
             </Button>
 
             {secondaryCtaLabel && secondaryCtaHref ? (
-              <Button href={secondaryCtaHref} variant="ghost" size="lg">
+              <Button href={secondaryCtaHref} variant="outline-dark" size="lg">
                 {secondaryCtaLabel}
               </Button>
             ) : showWhatsApp ? (
               <Button
                 href={siteConfig.whatsappUrl}
                 external
-                variant="ghost"
+                variant="outline-dark"
                 size="lg"
                 trackingType="whatsapp"
                 trackingSource={trackingSource}

@@ -32,11 +32,11 @@ export default function TermsPage() {
 
       <Section tone="white">
         <Container>
-          <div className="mx-auto max-w-3xl space-y-8 text-sm leading-relaxed text-[#525252] sm:text-base">
-            <p className="text-xs text-[#737373]">Last updated: December 2026</p>
+          <div className="mx-auto max-w-3xl space-y-8 text-sm leading-relaxed text-body sm:text-base">
+            <p className="text-xs text-muted">Last updated: December 2026</p>
 
             <section>
-              <h2 className="text-xl font-bold text-[#161616]">
+              <h2 className="text-xl font-bold text-ink">
                 1. Website Use
               </h2>
               <p className="mt-2">
@@ -47,7 +47,7 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-[#161616]">
+              <h2 className="text-xl font-bold text-ink">
                 2. Project Proposals &amp; Agreements
               </h2>
               <p className="mt-2">
@@ -60,7 +60,7 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-[#161616]">
+              <h2 className="text-xl font-bold text-ink">
                 3. Intellectual Property
               </h2>
               <p className="mt-2">
@@ -72,14 +72,14 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-[#161616]">
+              <h2 className="text-xl font-bold text-ink">
                 4. Contact
               </h2>
               <p className="mt-2">
                 For questions regarding these terms, contact{" "}
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="text-[#ed4716] underline"
+                  className="text-forest underline"
                 >
                   {siteConfig.email}
                 </a>

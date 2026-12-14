@@ -10,40 +10,40 @@ export function Footer() {
   const currentYear = 2026;
 
   return (
-    <footer className="border-t border-[#edf1f7] bg-white text-[#526075]">
-      <Container className="py-12 sm:py-14">
-        <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-          <Link href="/" aria-label="Sevens Solutions Home">
-            <BrandLogo />
-          </Link>
+    <footer className="border-t border-white/10 bg-ink text-on-dark-subtle">
+      <Container className="py-14 sm:py-16">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <Link href="/" aria-label="Sevens Solutions Home">
+              <BrandLogo dark />
+            </Link>
+            <p className="mt-4 max-w-xs text-xs leading-relaxed text-on-dark-subtle">
+              {siteConfig.tagline}
+            </p>
+          </div>
 
-          <nav aria-label="Footer Navigation">
-            <ul className="flex flex-wrap items-center gap-x-7 gap-y-2 text-sm">
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
+              Quick Links
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-xs sm:text-sm">
               <li>
-                <Link href="/" className="transition-colors hover:text-[#4361ee]">
+                <Link href="/" className="transition-colors hover:text-white">
                   Home
                 </Link>
               </li>
               <li>
                 <Link
                   href="/website-development"
-                  className="transition-colors hover:text-[#4361ee]"
+                  className="transition-colors hover:text-white"
                 >
                   Services
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/industries"
-                  className="transition-colors hover:text-[#4361ee]"
-                >
-                  Industries
-                </Link>
-              </li>
-              <li>
-                <Link
                   href="/portfolio"
-                  className="transition-colors hover:text-[#4361ee]"
+                  className="transition-colors hover:text-white"
                 >
                   Portfolio
                 </Link>
@@ -51,95 +51,146 @@ export function Footer() {
               <li>
                 <Link
                   href="/about"
-                  className="transition-colors hover:text-[#4361ee]"
+                  className="transition-colors hover:text-white"
                 >
                   About
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/insights"
-                  className="transition-colors hover:text-[#4361ee]"
-                >
-                  Insights
-                </Link>
-              </li>
-              <li>
-                <Link
                   href="/contact"
-                  className="transition-colors hover:text-[#4361ee]"
+                  className="transition-colors hover:text-white"
                 >
                   Contact
                 </Link>
               </li>
             </ul>
-          </nav>
+          </div>
 
-          <div className="flex items-center gap-2.5">
-            {siteConfig.social.linkedin ? (
-              <a
-                href={siteConfig.social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#eff6ff] text-xs font-semibold text-[#2563eb] transition-colors hover:bg-[#2563eb] hover:text-white"
-              >
-                in
-              </a>
-            ) : null}
-            {siteConfig.social.facebook ? (
-              <a
-                href={siteConfig.social.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#eff6ff] text-xs font-semibold text-[#2563eb] transition-colors hover:bg-[#2563eb] hover:text-white"
-              >
-                f
-              </a>
-            ) : null}
-            <a
-              href={siteConfig.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackWhatsAppClick("footer")}
-              aria-label="WhatsApp"
-              className="flex h-9 items-center justify-center rounded-full bg-[#eff6ff] px-3.5 text-xs font-medium text-[#2563eb] transition-colors hover:bg-[#2563eb] hover:text-white"
-            >
-              WhatsApp
-            </a>
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
+              Our Services
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-xs sm:text-sm">
+              <li>
+                <Link
+                  href="/website-development"
+                  className="transition-colors hover:text-white"
+                >
+                  Website Development
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/ecommerce-development"
+                  className="transition-colors hover:text-white"
+                >
+                  E-commerce Development
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/web-application-development"
+                  className="transition-colors hover:text-white"
+                >
+                  Web Applications
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/custom-software-development"
+                  className="transition-colors hover:text-white"
+                >
+                  Custom Software
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/mobile-app-development"
+                  className="transition-colors hover:text-white"
+                >
+                  Mobile Apps
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
+              Get in Touch
+            </h3>
+            <div className="mt-4 space-y-2.5 text-xs sm:text-sm">
+              <p>
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className="text-on-dark transition-colors hover:text-accent"
+                >
+                  {siteConfig.email}
+                </a>
+              </p>
+              <p>
+                <a
+                  href={siteConfig.phoneHref}
+                  onClick={() => trackPhoneClick("footer")}
+                  className="transition-colors hover:text-on-dark"
+                >
+                  {siteConfig.phone}
+                </a>
+              </p>
+              <p>
+                <a
+                  href={siteConfig.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppClick("footer")}
+                  className="font-medium text-accent hover:underline"
+                >
+                  WhatsApp Enquiry
+                </a>
+              </p>
+            </div>
+
+            <div className="mt-5 flex items-center gap-2">
+              {siteConfig.social.linkedin ? (
+                <a
+                  href={siteConfig.social.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-xs font-medium text-on-dark transition-colors hover:border-accent hover:text-accent"
+                >
+                  in
+                </a>
+              ) : null}
+              {siteConfig.social.facebook ? (
+                <a
+                  href={siteConfig.social.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-xs font-medium text-on-dark transition-colors hover:border-accent hover:text-accent"
+                >
+                  f
+                </a>
+              ) : null}
+            </div>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-[#edf1f7] pt-6 text-xs text-[#7c899d] sm:flex-row sm:items-center">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span>
-              &copy; {currentYear} {siteConfig.name}. All rights reserved.
-            </span>
-            <a
-              href={`mailto:${siteConfig.email}`}
-              className="hover:text-[#0b1221]"
-            >
-              {siteConfig.email}
-            </a>
-            <a
-              href={siteConfig.phoneHref}
-              onClick={() => trackPhoneClick("footer")}
-              className="hover:text-[#0b1221]"
-            >
-              {siteConfig.phone}
-            </a>
-          </div>
+        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-on-dark-subtle sm:flex-row sm:items-center">
+          <p>
+            &copy; {currentYear} {siteConfig.name}. All rights reserved.
+          </p>
 
-          <div className="flex flex-wrap items-center gap-4">
-            <Link href="/privacy-policy" className="hover:text-[#0b1221]">
+          <div className="flex flex-wrap items-center gap-5">
+            <Link href="/privacy-policy" className="hover:text-white">
               Privacy Policy
             </Link>
-            <Link href="/terms-and-conditions" className="hover:text-[#0b1221]">
-              Terms
+            <Link href="/terms-and-conditions" className="hover:text-white">
+              Terms &amp; Conditions
             </Link>
-            <Link href="/cookie-policy" className="hover:text-[#0b1221]">
-              Cookies
+            <Link href="/cookie-policy" className="hover:text-white">
+              Cookie Policy
             </Link>
           </div>
         </div>

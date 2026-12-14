@@ -32,11 +32,11 @@ export default function CookiePolicyPage() {
 
       <Section tone="white">
         <Container>
-          <div className="mx-auto max-w-3xl space-y-8 text-sm leading-relaxed text-[#525252] sm:text-base">
-            <p className="text-xs text-[#737373]">Last updated: December 2026</p>
+          <div className="mx-auto max-w-3xl space-y-8 text-sm leading-relaxed text-body sm:text-base">
+            <p className="text-xs text-muted">Last updated: December 2026</p>
 
             <section>
-              <h2 className="text-xl font-bold text-[#161616]">
+              <h2 className="text-xl font-bold text-ink">
                 1. Essential Storage
               </h2>
               <p className="mt-2">
@@ -47,7 +47,7 @@ export default function CookiePolicyPage() {
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-[#161616]">
+              <h2 className="text-xl font-bold text-ink">
                 2. Optional Analytics &amp; Advertising Cookies
               </h2>
               <p className="mt-2">
@@ -59,7 +59,7 @@ export default function CookiePolicyPage() {
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-[#161616]">
+              <h2 className="text-xl font-bold text-ink">
                 3. Managing Your Preferences
               </h2>
               <p className="mt-2">

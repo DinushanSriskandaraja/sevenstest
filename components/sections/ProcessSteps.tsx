@@ -1,45 +1,87 @@
 import { Container } from "@/components/ui/Container";
-import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 
 const steps = [
-  { title: "Discovery", description: "Goals, users, and constraints." },
-  { title: "Planning", description: "Scope, stack, and milestones." },
-  { title: "UI/UX Design", description: "Clear, mobile-first interfaces." },
-  { title: "Development", description: "Modular, secure, SEO-ready code." },
-  { title: "Testing & QA", description: "Devices, forms, speed, access." },
-  { title: "Launch", description: "DNS, SSL, analytics, sitemap." },
-  { title: "Support", description: "Updates, backups, improvements." },
+  {
+    number: "01",
+    title: "Discovery",
+    description: "We align on your business goals, users, and project scope.",
+  },
+  {
+    number: "02",
+    title: "Planning",
+    description: "Clear sitemap, milestones, and fixed-scope pricing.",
+  },
+  {
+    number: "03",
+    title: "UI/UX Design",
+    description: "Clean, conversion-focused layouts tailored to your brand.",
+  },
+  {
+    number: "04",
+    title: "Development",
+    description: "Fast, accessible, SEO-ready code built with modern tools.",
+  },
+  {
+    number: "05",
+    title: "Testing & QA",
+    description: "Thorough checks across mobile, speed, and security.",
+  },
+  {
+    number: "06",
+    title: "Launch",
+    description: "Smooth deployment with analytics and search indexing.",
+  },
+  {
+    number: "07",
+    title: "Support",
+    description: "Ongoing maintenance, updates, and priority engineering.",
+  },
 ];
 
 export function ProcessSteps({
-  tone = "white",
+  tone = "dark",
 }: {
   tone?: "white" | "subtle" | "dark";
 }) {
+  const isDark = tone === "dark";
+  const bgClass =
+    tone === "white"
+      ? "bg-page text-ink"
+      : tone === "dark"
+        ? "bg-forest text-on-dark"
+        : "bg-alt text-ink";
+
   return (
-    <Section tone={tone} id="process">
+    <section className={`${bgClass} py-20 sm:py-24`} id="process">
       <Container>
         <Reveal>
           <SectionHeader
-            eyebrow="Our process"
+            eyebrow="How We Work"
             title="Seven clear steps, from idea to launch."
-            description="A transparent delivery process, so you always know what happens next."
+            description="A structured, transparent delivery process built around clear milestones."
+            dark={isDark}
           />
         </Reveal>
 
-        <ol className="mt-16 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-7 lg:gap-x-6">
+        <ol className="mt-14 grid gap-8 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7">
           {steps.map((step, idx) => (
-            <Reveal key={step.title} delayMs={idx * 60}>
-              <li className="group border-t border-[#e6ebf3] pt-5">
-                <span className="text-xs font-medium tabular-nums text-[#4361ee]">
-                  {String(idx + 1).padStart(2, "0")}
+            <Reveal key={step.number} delayMs={idx * 55}>
+              <li className="h-full border-t border-current/15 pt-5">
+                <span className="font-mono text-xs font-semibold text-accent">
+                  {step.number}
                 </span>
-                <h3 className="mt-3 text-[15px] font-semibold text-[#0b1221]">
+                <h3
+                  className={`mt-3 text-base font-semibold tracking-tight ${isDark ? "text-on-dark" : "text-ink"
+                    }`}
+                >
                   {step.title}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#6b7789]">
+                <p
+                  className={`mt-2 text-xs leading-relaxed sm:text-sm ${isDark ? "text-on-dark-muted" : "text-body"
+                    }`}
+                >
                   {step.description}
                 </p>
               </li>
@@ -47,6 +89,6 @@ export function ProcessSteps({
           ))}
         </ol>
       </Container>
-    </Section>
+    </section>
   );
 }

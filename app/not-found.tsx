@@ -6,13 +6,13 @@ export default function NotFound() {
     <section className="bg-white py-24 sm:py-32">
       <Container>
         <div className="mx-auto max-w-xl text-center">
-          <p className="font-mono text-sm font-semibold uppercase tracking-widest text-[#ed4716]">
+          <p className="font-mono text-sm font-semibold uppercase tracking-widest text-forest">
             404 — Page Not Found
           </p>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-[#161616] sm:text-4xl">
+          <h1 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
             We Could Not Find That Page
           </h1>
-          <p className="mt-4 text-base text-[#525252]">
+          <p className="mt-4 text-base text-body">
             The page you requested may have moved or the link may be outdated.
             Use the links below to continue exploring Sevens Solutions.
           </p>

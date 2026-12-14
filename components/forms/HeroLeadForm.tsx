@@ -20,7 +20,7 @@ interface HeroFormState {
   service: string;
   description: string;
   consent: boolean;
-  website: string; // Honeypot
+  website: string;
 }
 
 type FieldErrors = Partial<Record<"fullName" | "email" | "phone" | "consent", string>>;
@@ -37,12 +37,12 @@ const initialState: HeroFormState = {
 
 function validate(form: HeroFormState): FieldErrors {
   const errors: FieldErrors = {};
-  if (!form.fullName.trim()) errors.fullName = "Please enter your name.";
+  if (!form.fullName.trim()) errors.fullName = "Please enter your name";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()))
-    errors.email = "Please enter a valid email address.";
+    errors.email = "Please enter a valid email address";
   if (form.phone.trim().length < 7)
-    errors.phone = "Please enter a phone or WhatsApp number.";
-  if (!form.consent) errors.consent = "Please accept the privacy policy.";
+    errors.phone = "Please enter a phone or WhatsApp number";
+  if (!form.consent) errors.consent = "Please accept the privacy policy";
   return errors;
 }
 
@@ -92,19 +92,19 @@ export function HeroLeadForm() {
   }
 
   const inputClass = (hasError: boolean) =>
-    `w-full rounded-xl border bg-white px-4 py-3 text-sm text-[#0b1221] placeholder:text-[#9aa5b5] transition-all duration-150 focus:outline-none focus:ring-4 ${
+    `w-full rounded-xl border bg-card px-3.5 py-2.5 text-sm text-ink placeholder:text-muted transition-colors duration-150 focus:outline-none focus:ring-2 ${
       hasError
-        ? "border-red-300 focus:border-red-400 focus:ring-red-100"
-        : "border-[#e5edf8] focus:border-[#2563eb] focus:ring-[#2563eb]/10"
+        ? "border-red-400 focus:border-red-500 focus:ring-red-200"
+        : "border-transparent focus:border-accent focus:ring-accent/30"
     }`;
 
   if (status === "success") {
     return (
       <div
         role="status"
-        className="rounded-[1.75rem] border border-[#eceff4] bg-white p-8 shadow-[0_30px_80px_-30px_rgba(11,18,33,0.18)] sm:p-10"
+        className="rounded-3xl border border-white/10 bg-forest p-6 text-on-dark shadow-xl sm:p-8"
       >
-        <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#0b1221] text-white">
+        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-on-accent">
           <svg aria-hidden="true" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
             <path
               fillRule="evenodd"
@@ -113,27 +113,26 @@ export function HeroLeadForm() {
             />
           </svg>
         </span>
-        <h2 className="mt-6 text-2xl font-semibold tracking-tight text-[#0b1221]">
-          Thanks, your request is in.
+        <h2 className="mt-5 text-xl font-bold tracking-tight text-on-dark">
+          Request received
         </h2>
-        <p className="mt-3 text-sm leading-relaxed text-[#5b6779]">
-          {siteConfig.responseCommitment} If it&apos;s urgent, message us on
-          WhatsApp.
+        <p className="mt-2 text-sm leading-relaxed text-on-dark-muted">
+          {siteConfig.responseCommitment} If it is urgent, message us on WhatsApp.
         </p>
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-wrap gap-3">
           <a
             href={siteConfig.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackWhatsAppClick("hero_form_success")}
-            className="inline-flex min-h-11 items-center rounded-full bg-[#0b1221] px-5 text-sm font-medium text-white transition-all hover:-translate-y-px hover:bg-[#1a253d] active:translate-y-0 active:scale-[0.98]"
+            className="inline-flex min-h-11 items-center rounded-full bg-accent px-5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover"
           >
-            Message us on WhatsApp
+            Message on WhatsApp
           </a>
           <button
             type="button"
             onClick={() => setStatus("idle")}
-            className="inline-flex min-h-11 items-center rounded-full border border-[#e6e9ef] px-5 text-sm font-medium text-[#0b1221] transition-all hover:-translate-y-px hover:border-[#0b1221] active:translate-y-0 active:scale-[0.98]"
+            className="inline-flex min-h-11 items-center rounded-full border border-white/25 px-5 text-sm font-medium text-on-dark transition-colors hover:border-white"
           >
             Send another request
           </button>
@@ -143,16 +142,17 @@ export function HeroLeadForm() {
   }
 
   return (
-    <div className="rounded-[1.75rem] border border-[#eceff4] bg-white p-7 shadow-[0_30px_80px_-30px_rgba(11,18,33,0.18)] sm:p-9">
-      <p className="text-xs font-semibold text-[#2563eb]">
-        Free estimate &middot; No obligation
-      </p>
-      <h2 className="mt-2 text-xl font-semibold tracking-tight text-[#0b1221] sm:text-2xl">
-        Get a project estimate
-      </h2>
+    <div className="rounded-3xl border border-white/10 bg-forest p-6 text-on-dark shadow-xl sm:p-8">
+      <div>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">
+          Free estimate &amp; consultation
+        </p>
+        <h2 className="mt-1.5 text-xl font-bold tracking-tight text-on-dark sm:text-2xl">
+          Get a project estimate
+        </h2>
+      </div>
 
-      <form onSubmit={handleSubmit} className="mt-7 space-y-4" noValidate>
-        {/* Honeypot */}
+      <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
         <div className="hidden" aria-hidden="true">
           <label htmlFor="hero-website-field">Website</label>
           <input
@@ -167,10 +167,10 @@ export function HeroLeadForm() {
         </div>
 
         <fieldset>
-          <legend className="text-xs font-medium text-[#5b6779]">
+          <legend className="text-xs font-medium text-on-dark-muted">
             What do you need?
           </legend>
-          <div className="mt-2.5 flex flex-wrap gap-2">
+          <div className="mt-2 flex flex-wrap gap-2">
             {quickServices.map((item) => {
               const active = form.service === item.value;
               return (
@@ -179,10 +179,10 @@ export function HeroLeadForm() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setForm({ ...form, service: item.value })}
-                  className={`min-h-9 rounded-full px-3.5 text-xs font-medium transition-all duration-150 active:scale-[0.97] ${
+                  className={`min-h-8 rounded-full px-3.5 text-xs transition-colors duration-150 ${
                     active
-                      ? "bg-[#0b1221] text-white"
-                      : "border border-[#e6e9ef] text-[#5b6779] hover:border-[#0b1221] hover:text-[#0b1221]"
+                      ? "bg-accent font-semibold text-on-accent"
+                      : "border border-white/20 bg-white/[0.04] font-medium text-on-dark-muted hover:border-white/40 hover:text-white"
                   }`}
                 >
                   {item.label}
@@ -195,20 +195,21 @@ export function HeroLeadForm() {
         {status === "error" && errorMessage ? (
           <p
             role="alert"
-            className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700"
+            className="rounded-xl border border-red-300/40 bg-red-950/60 px-3.5 py-2.5 text-xs text-red-100"
           >
             {errorMessage}
           </p>
         ) : null}
 
         <div>
-          <label htmlFor="hero-fullName" className="mb-1.5 block text-xs font-medium text-[#5b6779]">
+          <label htmlFor="hero-fullName" className="mb-1.5 block text-xs font-medium text-on-dark-muted">
             Name
           </label>
           <input
             id="hero-fullName"
             type="text"
             autoComplete="name"
+            placeholder="Your full name"
             value={form.fullName}
             onChange={(e) => setForm({ ...form, fullName: e.target.value })}
             aria-invalid={Boolean(errors.fullName)}
@@ -216,21 +217,22 @@ export function HeroLeadForm() {
             className={inputClass(Boolean(errors.fullName))}
           />
           {errors.fullName ? (
-            <p id="hero-fullName-error" className="mt-1.5 text-xs text-red-600">
+            <p id="hero-fullName-error" className="mt-1 text-xs text-accent">
               {errors.fullName}
             </p>
           ) : null}
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-3.5 sm:grid-cols-2">
           <div>
-            <label htmlFor="hero-email" className="mb-1.5 block text-xs font-medium text-[#5b6779]">
+            <label htmlFor="hero-email" className="mb-1.5 block text-xs font-medium text-on-dark-muted">
               Email
             </label>
             <input
               id="hero-email"
               type="email"
               autoComplete="email"
+              placeholder="you@company.com"
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
               aria-invalid={Boolean(errors.email)}
@@ -238,19 +240,20 @@ export function HeroLeadForm() {
               className={inputClass(Boolean(errors.email))}
             />
             {errors.email ? (
-              <p id="hero-email-error" className="mt-1.5 text-xs text-red-600">
+              <p id="hero-email-error" className="mt-1 text-xs text-accent">
                 {errors.email}
               </p>
             ) : null}
           </div>
           <div>
-            <label htmlFor="hero-phone" className="mb-1.5 block text-xs font-medium text-[#5b6779]">
-              Phone or WhatsApp
+            <label htmlFor="hero-phone" className="mb-1.5 block text-xs font-medium text-on-dark-muted">
+              Phone / WhatsApp
             </label>
             <input
               id="hero-phone"
               type="tel"
               autoComplete="tel"
+              placeholder="+94 7X XXX XXXX"
               value={form.phone}
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
               aria-invalid={Boolean(errors.phone)}
@@ -258,7 +261,7 @@ export function HeroLeadForm() {
               className={inputClass(Boolean(errors.phone))}
             />
             {errors.phone ? (
-              <p id="hero-phone-error" className="mt-1.5 text-xs text-red-600">
+              <p id="hero-phone-error" className="mt-1 text-xs text-accent">
                 {errors.phone}
               </p>
             ) : null}
@@ -266,12 +269,13 @@ export function HeroLeadForm() {
         </div>
 
         <div>
-          <label htmlFor="hero-description" className="mb-1.5 block text-xs font-medium text-[#5b6779]">
-            Project details <span className="text-[#9aa5b5]">(optional)</span>
+          <label htmlFor="hero-description" className="mb-1.5 block text-xs font-medium text-on-dark-muted">
+            Project brief <span className="text-on-dark-subtle">(optional)</span>
           </label>
           <textarea
             id="hero-description"
             rows={2}
+            placeholder="Tell us about your goals or timeline..."
             value={form.description}
             onChange={(e) => setForm({ ...form, description: e.target.value })}
             className={inputClass(false)}
@@ -279,25 +283,24 @@ export function HeroLeadForm() {
         </div>
 
         <div>
-          <label className="flex items-start gap-2.5 text-xs leading-relaxed text-[#7c899d]">
+          <label className="flex items-start gap-2.5 text-xs leading-relaxed text-on-dark-muted">
             <input
               type="checkbox"
               checked={form.consent}
               onChange={(e) => setForm({ ...form, consent: e.target.checked })}
               aria-invalid={Boolean(errors.consent)}
               aria-describedby={errors.consent ? "hero-consent-error" : undefined}
-              className="mt-0.5 h-4 w-4 rounded border-[#dce3ee] accent-[#0b1221]"
+              className="mt-0.5 h-4 w-4 rounded border-white/30 bg-card accent-accent"
             />
             <span>
               I agree to the{" "}
-              <Link href="/privacy-policy" className="font-medium text-[#0b1221] underline underline-offset-2">
+              <Link href="/privacy-policy" className="font-medium text-on-dark underline underline-offset-2">
                 privacy policy
               </Link>
-              .
             </span>
           </label>
           {errors.consent ? (
-            <p id="hero-consent-error" className="mt-1.5 text-xs text-red-600">
+            <p id="hero-consent-error" className="mt-1 text-xs text-accent">
               {errors.consent}
             </p>
           ) : null}
@@ -306,16 +309,15 @@ export function HeroLeadForm() {
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="mt-2 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#2563eb] px-6 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(37,99,235,0.28)] transition-all duration-200 hover:-translate-y-px hover:bg-[#1d4ed8] active:translate-y-0 active:scale-[0.99] disabled:opacity-60"
+          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-on-accent transition-[background-color,transform] duration-150 hover:bg-accent-hover active:scale-[0.99] disabled:opacity-60"
         >
-          {status === "submitting" ? "Sending…" : "Get my free estimate"}
+          <span>{status === "submitting" ? "Sending..." : "Get my free estimate"}</span>
           {status === "submitting" ? null : <span aria-hidden="true">&rarr;</span>}
         </button>
 
-        <p className="pt-1 text-xs leading-relaxed text-[#7c899d]">
-          <span className="font-medium text-[#0b1221]">What happens next:</span>{" "}
-          we read your request, reply within one business day, and book a
-          short call to agree scope and price.
+        <p className="pt-0.5 text-[11px] leading-relaxed text-on-dark-subtle">
+          We review your request, reply within 1 business day, and schedule a
+          short discovery call to confirm scope and pricing.
         </p>
       </form>
     </div>

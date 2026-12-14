@@ -7,7 +7,7 @@ export function ManageConsentButton() {
       onClick={() =>
         window.dispatchEvent(new CustomEvent("sevens:open-cookie-consent"))
       }
-      className="rounded-md bg-[#161616] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#ed4716]"
+      className="rounded-md bg-ink px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-forest"
     >
       Update Cookie Preferences
     </button>

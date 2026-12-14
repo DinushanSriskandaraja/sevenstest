@@ -68,45 +68,45 @@ export default async function CaseStudyPage({
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="space-y-8 lg:col-span-8">
               <div>
-                <h2 className="text-2xl font-bold text-[#161616]">
+                <h2 className="text-2xl font-bold text-ink">
                   Project Overview
                 </h2>
-                <p className="mt-3 text-base leading-relaxed text-[#525252]">
+                <p className="mt-3 text-base leading-relaxed text-body">
                   {project.overview}
                 </p>
               </div>
 
               <div>
-                <h2 className="text-2xl font-bold text-[#161616]">
+                <h2 className="text-2xl font-bold text-ink">
                   The Challenge
                 </h2>
-                <p className="mt-3 text-base leading-relaxed text-[#525252]">
+                <p className="mt-3 text-base leading-relaxed text-body">
                   {project.challenge}
                 </p>
               </div>
 
               <div>
-                <h2 className="text-2xl font-bold text-[#161616]">
+                <h2 className="text-2xl font-bold text-ink">
                   Proposed &amp; Implemented Solution
                 </h2>
-                <p className="mt-3 text-base leading-relaxed text-[#525252]">
+                <p className="mt-3 text-base leading-relaxed text-body">
                   {project.solution}
                 </p>
               </div>
 
               <div>
-                <h2 className="text-2xl font-bold text-[#161616]">
+                <h2 className="text-2xl font-bold text-ink">
                   Key Features Developed
                 </h2>
                 <ul className="mt-4 space-y-2.5">
                   {project.features.map((feat) => (
                     <li
                       key={feat}
-                      className="flex items-start gap-3 text-sm text-[#161616] sm:text-base"
+                      className="flex items-start gap-3 text-sm text-ink sm:text-base"
                     >
                       <span
                         aria-hidden="true"
-                        className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#ed4716]"
+                        className="mt-2 h-2 w-2 shrink-0 rounded-full bg-forest"
                       />
                       <span>{feat}</span>
                     </li>
@@ -116,46 +116,46 @@ export default async function CaseStudyPage({
             </div>
 
             <aside className="space-y-6 lg:col-span-4">
-              <div className="rounded-lg border border-[#e5e5e5] bg-[#f7f7f8] p-6">
-                <h3 className="text-sm font-semibold uppercase tracking-wider text-[#161616]">
+              <div className="rounded-lg border border-line bg-page p-6">
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-ink">
                   Project Summary
                 </h3>
                 <dl className="mt-4 space-y-3 text-sm">
                   <div>
-                    <dt className="text-[#737373]">Classification</dt>
-                    <dd className="font-medium text-[#161616]">
+                    <dt className="text-muted">Classification</dt>
+                    <dd className="font-medium text-ink">
                       {project.category}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[#737373]">Client / Project Type</dt>
-                    <dd className="font-medium text-[#161616]">
+                    <dt className="text-muted">Client / Project Type</dt>
+                    <dd className="font-medium text-ink">
                       {project.clientType}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[#737373]">Industry</dt>
-                    <dd className="font-medium text-[#161616]">
+                    <dt className="text-muted">Industry</dt>
+                    <dd className="font-medium text-ink">
                       {project.industry}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[#737373]">Service</dt>
-                    <dd className="font-medium text-[#161616]">
+                    <dt className="text-muted">Service</dt>
+                    <dd className="font-medium text-ink">
                       {project.serviceType}
                     </dd>
                   </div>
                 </dl>
 
-                <div className="mt-5 border-t border-[#e5e5e5] pt-4">
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-[#737373]">
+                <div className="mt-5 border-t border-line pt-4">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-muted">
                     Technologies Used
                   </h4>
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
                     {project.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded border border-[#e5e5e5] bg-white px-2.5 py-1 text-xs font-medium text-[#161616]"
+                        className="rounded border border-line bg-card px-2.5 py-1 text-xs font-medium text-ink"
                       >
                         {tech}
                       </span>
@@ -164,14 +164,14 @@ export default async function CaseStudyPage({
                 </div>
               </div>
 
-              <div className="rounded-lg border border-[#e5e5e5] bg-white p-6">
-                <h3 className="text-sm font-semibold uppercase tracking-wider text-[#161616]">
+              <div className="rounded-lg border border-line bg-white p-6">
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-ink">
                   Observed Outcomes
                 </h3>
-                <ul className="mt-3 space-y-2 text-sm text-[#525252]">
+                <ul className="mt-3 space-y-2 text-sm text-body">
                   {project.results.map((res) => (
                     <li key={res} className="flex items-start gap-2">
-                      <svg aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[#4361ee]" viewBox="0 0 20 20" fill="currentColor">
+                      <svg aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-forest" viewBox="0 0 20 20" fill="currentColor">
                         <path
                           fillRule="evenodd"
                           d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"

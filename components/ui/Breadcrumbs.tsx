@@ -16,14 +16,14 @@ export function Breadcrumbs({
     <nav aria-label="Breadcrumb" className="mb-6">
       <ol
         className={`flex flex-wrap items-center gap-2 text-sm ${
-          dark ? "text-neutral-400" : "text-[#525252]"
+          dark ? "text-on-dark-subtle" : "text-body"
         }`}
       >
         <li>
           <Link
             href="/"
-            className={`transition-colors hover:text-[#ed4716] ${
-              dark ? "text-neutral-300" : "text-[#161616]"
+            className={`transition-colors hover:text-forest ${
+              dark ? "text-on-dark-muted" : "text-ink"
             }`}
           >
             Home
@@ -37,8 +37,8 @@ export function Breadcrumbs({
               {item.href && !isLast ? (
                 <Link
                   href={item.href}
-                  className={`transition-colors hover:text-[#ed4716] ${
-                    dark ? "text-neutral-300" : "text-[#161616]"
+                  className={`transition-colors hover:text-forest ${
+                    dark ? "text-on-dark-muted" : "text-ink"
                   }`}
                 >
                   {item.label}
@@ -46,7 +46,7 @@ export function Breadcrumbs({
               ) : (
                 <span
                   aria-current={isLast ? "page" : undefined}
-                  className={dark ? "text-white font-medium" : "text-[#161616] font-medium"}
+                  className={dark ? "text-white font-medium" : "text-ink font-medium"}
                 >
                   {item.label}
                 </span>

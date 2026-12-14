@@ -26,14 +26,14 @@ export function ShareButtons({
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <span className="text-xs font-semibold uppercase tracking-wider text-[#737373]">
+      <span className="text-xs font-semibold uppercase tracking-wider text-muted">
         Share:
       </span>
       <a
         href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="rounded border border-[#e5e5e5] px-3 py-1.5 text-xs font-medium text-[#161616] hover:border-[#ed4716] hover:text-[#ed4716]"
+        className="rounded border border-line px-3 py-1.5 text-xs font-medium text-ink hover:border-forest hover:text-forest"
       >
         LinkedIn
       </a>
@@ -41,7 +41,7 @@ export function ShareButtons({
         href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="rounded border border-[#e5e5e5] px-3 py-1.5 text-xs font-medium text-[#161616] hover:border-[#ed4716] hover:text-[#ed4716]"
+        className="rounded border border-line px-3 py-1.5 text-xs font-medium text-ink hover:border-forest hover:text-forest"
       >
         Facebook
       </a>
@@ -49,14 +49,14 @@ export function ShareButtons({
         href={`https://wa.me/?text=${encodedTitle}%20${encodedUrl}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="rounded border border-[#e5e5e5] px-3 py-1.5 text-xs font-medium text-[#161616] hover:border-[#ed4716] hover:text-[#ed4716]"
+        className="rounded border border-line px-3 py-1.5 text-xs font-medium text-ink hover:border-forest hover:text-forest"
       >
         WhatsApp
       </a>
       <button
         type="button"
         onClick={handleCopy}
-        className="rounded border border-[#e5e5e5] px-3 py-1.5 text-xs font-medium text-[#161616] hover:border-[#ed4716] hover:text-[#ed4716]"
+        className="rounded border border-line px-3 py-1.5 text-xs font-medium text-ink hover:border-forest hover:text-forest"
       >
         {copied ? "Link Copied" : "Copy Link"}
       </button>

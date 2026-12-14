@@ -37,19 +37,19 @@ export function FaqSection({
           </Reveal>
 
           <Reveal delayMs={100} className="lg:col-span-8">
-            <div className="soft-card divide-y divide-[#edf1f7] px-6 sm:px-8">
+            <div className="soft-card divide-y divide-line px-6 sm:px-8">
               {faqs.map((faq) => (
                 <details key={faq.question} className="group py-5">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium text-[#0b1221] transition-colors hover:text-[#4361ee]">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-ink transition-colors hover:text-forest">
                     <span>{faq.question}</span>
                     <span
                       aria-hidden="true"
-                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#eef2ff] font-mono text-base text-[#4361ee] transition-transform duration-300 ease-out group-open:rotate-45"
+                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-theme-pill font-mono text-base text-forest transition-transform duration-200 ease-out group-open:rotate-45"
                     >
                       +
                     </span>
                   </summary>
-                  <p className="mt-3 pr-8 text-sm leading-relaxed text-[#526075] sm:text-base">
+                  <p className="mt-3 pr-8 text-sm leading-relaxed text-body sm:text-base">
                     {faq.answer}
                   </p>
                 </details>

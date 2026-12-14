@@ -43,12 +43,12 @@ export default function ContactPage() {
         <Container>
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <h2 className="text-2xl font-bold text-[#161616]">
+              <h2 className="text-2xl font-bold text-ink">
                 Project Enquiry Form
               </h2>
-              <p className="mt-2 text-sm text-[#525252] sm:text-base">
+              <p className="mt-2 text-sm text-body sm:text-base">
                 Tell us what you are planning to build. Required fields are
-                marked with <span className="text-[#ed4716]">*</span>.
+                marked with <span className="text-forest">*</span>.
               </p>
 
               <div className="mt-8">
@@ -57,42 +57,42 @@ export default function ContactPage() {
             </div>
 
             <aside className="space-y-6 lg:col-span-4">
-              <div className="rounded-lg border border-[#e5e5e5] bg-[#f7f7f8] p-6">
-                <h2 className="text-lg font-bold text-[#161616]">
+              <div className="rounded-lg border border-line bg-page p-6">
+                <h2 className="text-lg font-bold text-ink">
                   Direct Contact Options
                 </h2>
-                <p className="mt-2 text-sm text-[#525252]">
+                <p className="mt-2 text-sm text-body">
                   {siteConfig.responseCommitment}
                 </p>
 
-                <dl className="mt-5 space-y-4 border-t border-[#e5e5e5] pt-5 text-sm">
+                <dl className="mt-5 space-y-4 border-t border-line pt-5 text-sm">
                   <div>
-                    <dt className="font-semibold text-[#161616]">
+                    <dt className="font-semibold text-ink">
                       Business Email
                     </dt>
                     <dd className="mt-1">
                       <a
                         href={`mailto:${siteConfig.email}`}
-                        className="text-[#ed4716] hover:underline"
+                        className="text-forest hover:underline"
                       >
                         {siteConfig.email}
                       </a>
                     </dd>
                   </div>
                   <div>
-                    <dt className="font-semibold text-[#161616]">Phone</dt>
+                    <dt className="font-semibold text-ink">Phone</dt>
                     <dd className="mt-1">
                       <a
                         href={siteConfig.phoneHref}
-                        className="text-[#161616] hover:text-[#ed4716]"
+                        className="text-ink hover:text-forest"
                       >
                         {siteConfig.phone}
                       </a>
                     </dd>
                   </div>
                   <div>
-                    <dt className="font-semibold text-[#161616]">Location</dt>
-                    <dd className="mt-1 text-[#525252]">
+                    <dt className="font-semibold text-ink">Location</dt>
+                    <dd className="mt-1 text-body">
                       {siteConfig.country} (Serving Local &amp; International
                       Clients)
                     </dd>
@@ -114,11 +114,11 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="rounded-lg border border-[#e5e5e5] bg-white p-6">
-                <h3 className="text-base font-bold text-[#161616]">
+              <div className="rounded-lg border border-line bg-white p-6">
+                <h3 className="text-base font-bold text-ink">
                   What Happens Next?
                 </h3>
-                <ol className="mt-3 space-y-2.5 text-sm text-[#525252]">
+                <ol className="mt-3 space-y-2.5 text-sm text-body">
                   <li>1. We review your project description and requirements.</li>
                   <li>
                     2. We schedule a short discovery call to clarify scope and

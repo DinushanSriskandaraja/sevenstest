@@ -105,19 +105,19 @@ export function ContactForm() {
     return (
       <div
         role="status"
-        className="rounded-lg border border-emerald-200 bg-emerald-50 p-6 text-[#161616] sm:p-8"
+        className="rounded-lg border border-emerald-200 bg-emerald-50 p-6 text-ink sm:p-8"
       >
-        <h2 className="text-xl font-bold text-[#161616]">
+        <h2 className="text-xl font-bold text-ink">
           Enquiry Received — Thank You
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-[#525252] sm:text-base">
+        <p className="mt-2 text-sm leading-relaxed text-body sm:text-base">
           Your project details have been sent to our team. We review new
           enquiries and respond within one business day.
         </p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-5 rounded-md bg-[#161616] px-4 py-2 text-sm font-semibold text-white hover:bg-[#242424]"
+          className="mt-5 rounded-md bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-forest"
         >
           Send Another Enquiry
         </button>
@@ -126,7 +126,7 @@ export function ContactForm() {
   }
 
   const inputClass =
-    "mt-1.5 w-full rounded-md border border-[#e5e5e5] bg-white px-3.5 py-2.5 text-sm text-[#161616] placeholder:text-[#737373] focus:border-[#ed4716] focus:outline-none";
+    "mt-1.5 w-full rounded-md border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus:border-forest focus:outline-none";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5" noValidate>
@@ -157,9 +157,9 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="fullName"
-            className="block text-sm font-medium text-[#161616]"
+            className="block text-sm font-medium text-ink"
           >
-            Full Name <span className="text-[#ed4716]">*</span>
+            Full Name <span className="text-forest">*</span>
           </label>
           <input
             id="fullName"
@@ -176,9 +176,9 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="businessName"
-            className="block text-sm font-medium text-[#161616]"
+            className="block text-sm font-medium text-ink"
           >
-            Business Name <span className="text-[#ed4716]">*</span>
+            Business Name <span className="text-forest">*</span>
           </label>
           <input
             id="businessName"
@@ -197,9 +197,9 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="email"
-            className="block text-sm font-medium text-[#161616]"
+            className="block text-sm font-medium text-ink"
           >
-            Email Address <span className="text-[#ed4716]">*</span>
+            Email Address <span className="text-forest">*</span>
           </label>
           <input
             id="email"
@@ -216,9 +216,9 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="phone"
-            className="block text-sm font-medium text-[#161616]"
+            className="block text-sm font-medium text-ink"
           >
-            Contact Number <span className="text-[#ed4716]">*</span>
+            Contact Number <span className="text-forest">*</span>
           </label>
           <input
             id="phone"
@@ -237,9 +237,9 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="country"
-            className="block text-sm font-medium text-[#161616]"
+            className="block text-sm font-medium text-ink"
           >
-            Country <span className="text-[#ed4716]">*</span>
+            Country <span className="text-forest">*</span>
           </label>
           <input
             id="country"
@@ -256,9 +256,9 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="service"
-            className="block text-sm font-medium text-[#161616]"
+            className="block text-sm font-medium text-ink"
           >
-            Required Service <span className="text-[#ed4716]">*</span>
+            Required Service <span className="text-forest">*</span>
           </label>
           <select
             id="service"
@@ -281,9 +281,9 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="budget"
-            className="block text-sm font-medium text-[#161616]"
+            className="block text-sm font-medium text-ink"
           >
-            Estimated Budget <span className="text-[#ed4716]">*</span>
+            Estimated Budget <span className="text-forest">*</span>
           </label>
           <select
             id="budget"
@@ -305,9 +305,9 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="timeline"
-            className="block text-sm font-medium text-[#161616]"
+            className="block text-sm font-medium text-ink"
           >
-            Expected Project Timeline <span className="text-[#ed4716]">*</span>
+            Expected Project Timeline <span className="text-forest">*</span>
           </label>
           <select
             id="timeline"
@@ -330,9 +330,9 @@ export function ContactForm() {
       <div>
         <label
           htmlFor="description"
-          className="block text-sm font-medium text-[#161616]"
+          className="block text-sm font-medium text-ink"
         >
-          Project Description <span className="text-[#ed4716]">*</span>
+          Project Description <span className="text-forest">*</span>
         </label>
         <textarea
           id="description"
@@ -346,14 +346,14 @@ export function ContactForm() {
         />
       </div>
 
-      <div className="rounded-md border border-[#e5e5e5] bg-[#f7f7f8] p-4">
-        <label className="flex items-start gap-3 text-xs leading-relaxed text-[#525252] sm:text-sm">
+      <div className="rounded-md border border-line bg-page p-4">
+        <label className="flex items-start gap-3 text-xs leading-relaxed text-body sm:text-sm">
           <input
             type="checkbox"
             checked={form.consent}
             onChange={(e) => setForm({ ...form, consent: e.target.checked })}
             required
-            className="mt-1 h-4 w-4 rounded border-[#e5e5e5] accent-[#ed4716]"
+            className="mt-1 h-4 w-4 rounded border-line accent-forest"
           />
           <span>
             I agree to Sevens Solutions collecting and processing the information
@@ -361,7 +361,7 @@ export function ContactForm() {
             accordance with the{" "}
             <Link
               href="/privacy-policy"
-              className="font-semibold text-[#ed4716] underline"
+              className="font-semibold text-forest underline"
             >
               Privacy Policy
             </Link>
@@ -373,13 +373,13 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="w-full rounded-full bg-[#0b1221] px-7 py-3.5 text-sm font-medium text-white shadow-[0_6px_18px_rgba(11,18,33,0.14)] transition-all hover:bg-[#1a253d] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:text-base"
+        className="w-full rounded-full bg-ink px-7 py-3.5 text-sm font-medium text-white shadow-[0_6px_18px_rgba(11,18,33,0.14)] transition-all hover:bg-forest disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:text-base"
       >
         {status === "submitting" ? "Sending Enquiry..." : "Submit Project Enquiry →"}
       </button>
 
-      <p className="border-t border-[#edf1f7] pt-4 text-xs leading-relaxed text-[#526075]">
-        <strong className="font-semibold text-[#0b1221]">
+      <p className="border-t border-line pt-4 text-xs leading-relaxed text-body">
+        <strong className="font-semibold text-ink">
           What happens after you submit:
         </strong>{" "}
         We review your project details, respond within one business day, and

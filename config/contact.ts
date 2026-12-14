@@ -32,12 +32,18 @@ export const contactConfig = {
 
   // Replace with your real social profile URLs (set to "" to hide a link)
   social: {
-    linkedin:
-      process.env.NEXT_PUBLIC_LINKEDIN_URL ||
-      "https://www.linkedin.com/company/sevens-solutions",
     facebook:
       process.env.NEXT_PUBLIC_FACEBOOK_URL ||
       "https://www.facebook.com/sevenssolutions",
+    linkedin:
+      process.env.NEXT_PUBLIC_LINKEDIN_URL ||
+      "https://www.linkedin.com/company/sevens-solutions",
+    youtube:
+      process.env.NEXT_PUBLIC_YOUTUBE_URL ||
+      "https://www.youtube.com",
+    x:
+      process.env.NEXT_PUBLIC_X_URL ||
+      "https://x.com",
     github: process.env.NEXT_PUBLIC_GITHUB_URL || "",
   },
 

@@ -11,10 +11,10 @@ interface SectionProps {
 }
 
 const toneClasses: Record<SectionTone, string> = {
-  white: "bg-white text-[#0b1221]",
-  subtle: "bg-[#fafbfd] text-[#0b1221]",
-  dark: "bg-[#0b1221] text-white",
-  "dark-secondary": "bg-[#131c31] text-white",
+  white: "bg-page text-ink",
+  subtle: "bg-alt text-ink",
+  dark: "bg-forest text-on-dark",
+  "dark-secondary": "bg-ink text-on-dark",
 };
 
 export function Section({

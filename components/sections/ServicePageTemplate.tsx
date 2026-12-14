@@ -50,14 +50,14 @@ export function ServicePageTemplate({
           <Reveal>
             <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
               <div className="lg:col-span-5">
-                <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#4361ee]">
+                <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-body">
                   Overview
                 </p>
-                <h2 className="text-2xl font-semibold tracking-[-0.02em] text-[#0b1221] sm:text-3xl">
+                <h2 className="text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
                   {service.introTitle}
                 </h2>
               </div>
-              <div className="space-y-4 text-base leading-relaxed text-[#526075] lg:col-span-7">
+              <div className="space-y-4 text-base leading-relaxed text-body lg:col-span-7">
                 {service.introParagraphs.map((para) => (
                   <p key={para}>{para}</p>
                 ))}
@@ -82,10 +82,10 @@ export function ServicePageTemplate({
               {service.problemsSolved.map((item, idx) => (
                 <Reveal key={item.title} delayMs={idx * 65}>
                   <div className="soft-card soft-card-hover h-full p-6">
-                    <h3 className="text-base font-semibold text-[#0b1221]">
+                    <h3 className="text-base font-bold text-ink">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#526075]">
+                    <p className="mt-2 text-sm leading-relaxed text-body">
                       {item.description}
                     </p>
                   </div>
@@ -110,10 +110,10 @@ export function ServicePageTemplate({
               {service.typesSection.items.map((item, idx) => (
                 <Reveal key={item.title} delayMs={idx * 55}>
                   <div className="soft-card soft-card-hover h-full p-6">
-                    <h3 className="text-base font-semibold text-[#0b1221]">
+                    <h3 className="text-base font-bold text-ink">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#526075]">
+                    <p className="mt-2 text-sm leading-relaxed text-body">
                       {item.description}
                     </p>
                   </div>
@@ -137,13 +137,13 @@ export function ServicePageTemplate({
             {service.capabilities.map((cap, idx) => (
               <Reveal key={cap.title} delayMs={idx * 55}>
                 <div className="soft-card soft-card-hover h-full p-6">
-                  <div className="mb-3.5 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#eef2ff] text-xs font-semibold text-[#4361ee]">
+                  <div className="mb-3.5 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-theme-pill font-mono text-xs font-semibold text-forest">
                     0{idx + 1}
                   </div>
-                  <h3 className="text-base font-semibold text-[#0b1221]">
+                  <h3 className="text-base font-bold text-ink">
                     {cap.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#526075]">
+                  <p className="mt-2 text-sm leading-relaxed text-body">
                     {cap.description}
                   </p>
                 </div>
@@ -153,7 +153,7 @@ export function ServicePageTemplate({
         </Container>
       </Section>
 
-      <ProcessSteps tone={service.typesSection ? "white" : "subtle"} />
+      <ProcessSteps tone="dark" />
 
       <Section tone={service.typesSection ? "subtle" : "white"}>
         <Container>
@@ -166,7 +166,7 @@ export function ServicePageTemplate({
               />
               <Link
                 href="/portfolio"
-                className="group inline-flex items-center gap-1 text-sm font-semibold text-[#4361ee]"
+                className="group inline-flex items-center gap-1 text-sm font-semibold text-forest hover:text-ink"
               >
                 <span>View all case studies</span>
                 <span className="transition-transform duration-200 group-hover:translate-x-1">
@@ -182,22 +182,22 @@ export function ServicePageTemplate({
                 <article className="soft-card soft-card-hover flex h-full flex-col justify-between p-6">
                   <div>
                     <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="rounded-full bg-[#eef2ff] px-3 py-1 font-medium text-[#4361ee]">
+                      <span className="rounded-full bg-theme-pill px-2.5 py-1 font-medium text-forest">
                         {project.industry}
                       </span>
-                      <span className="text-[#7c899d]">{project.category}</span>
+                      <span className="text-ink-subtle">{project.category}</span>
                     </div>
-                    <h3 className="mt-4 text-xl font-semibold text-[#0b1221]">
+                    <h3 className="mt-4 text-xl font-bold text-ink">
                       {project.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#526075]">
+                    <p className="mt-2 text-sm leading-relaxed text-body">
                       {project.summary}
                     </p>
                   </div>
-                  <div className="mt-5 pt-4 border-t border-[#edf1f7]">
+                  <div className="mt-5 border-t border-line pt-4">
                     <Link
                       href={`/portfolio/${project.slug}`}
-                      className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#0b1221] hover:text-[#4361ee]"
+                      className="group inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-forest"
                     >
                       <span>Read case study</span>
                       <span className="transition-transform duration-200 group-hover:translate-x-1">

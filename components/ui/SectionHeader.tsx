@@ -20,29 +20,22 @@ export function SectionHeader({
     <div className={alignClass}>
       {eyebrow ? (
         <p
-          className={`mb-3 inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2563eb] ${
-            isCenter ? "justify-center" : ""
-          }`}
+          className={`mb-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] ${dark ? "text-accent" : "text-body"
+            }`}
         >
-          <span aria-hidden="true" className="h-[1px] w-6 bg-[#93c5fd]" />
-          <span>{eyebrow}</span>
-          {isCenter ? (
-            <span aria-hidden="true" className="h-[1px] w-6 bg-[#93c5fd]" />
-          ) : null}
+          {eyebrow}
         </p>
       ) : null}
       <h2
-        className={`text-3xl font-bold tracking-[-0.025em] sm:text-4xl lg:leading-[1.15] ${
-          dark ? "text-white" : "text-[#0b1221]"
-        }`}
+        className={`text-2xl font-bold tracking-[-0.025em] sm:text-3xl lg:text-[2.5rem] lg:leading-[1.12] ${dark ? "text-on-dark" : "text-ink"
+          }`}
       >
         {title}
       </h2>
       {description ? (
         <p
-          className={`mt-3.5 text-base leading-relaxed ${
-            dark ? "text-slate-300" : "text-[#4b5870]"
-          }`}
+          className={`mt-3 text-sm leading-relaxed sm:text-base ${dark ? "text-on-dark-muted" : "text-body"
+            }`}
         >
           {description}
         </p>
