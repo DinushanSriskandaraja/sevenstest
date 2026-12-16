@@ -1,7 +1,7 @@
 export function BrandLogo({ dark = false }: { dark?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2.5 select-none">
-      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent text-on-accent shadow-xs">
+      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent text-ink shadow-xs">
         <svg
           aria-hidden="true"
           width="16"

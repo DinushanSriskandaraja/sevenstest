@@ -7,38 +7,106 @@
    ========================================================================== */
 
 :root {
-  /* --- Active Palette: Warm Ivory, Espresso Charcoal & Red-Orange --- */
-  --bg-page: #faf8f5;
-  --bg-alt: #f0ece6;
+  /* --- Active Palette: Wholesome Layered Blue Shades --- */
+  --bg-page: #f4f7fb;
+  --bg-alt: #e4ecf7;
   --bg-card: #ffffff;
-  --bg-pill: #fdece6;
-  --bg-pill-text: #c2330a;
+  --bg-pill: #dce8fa;
+  --bg-pill-text: #16488a;
 
-  --surface-primary: #1f1918;
-  --surface-dark: #141110;
+  --surface-primary: #163a6b;
+  --surface-dark: #0c213d;
 
-  --accent: #eb4a1c;
-  --accent-hover: #cf3b10;
-  --accent-tint: #fdece6;
-  --accent-tint-text: #b8320b;
+  --accent: #60a5fa;
+  --accent-hover: #3b82f6;
+  --accent-tint: #dbeafe;
+  --accent-tint-text: #1d4ed8;
 
-  --text-main: #141110;
-  --text-body: #574f4d;
-  --text-muted: #786f6d;
+  --text-main: #0c213d;
+  --text-body: #3e536e;
+  --text-muted: #627894;
 
-  --text-on-dark: #faf8f5;
-  --text-on-dark-muted: #d6cecc;
-  --text-on-dark-subtle: #a39996;
-  --text-on-accent: #ffffff;
+  --text-on-dark: #f8fafc;
+  --text-on-dark-muted: #c7d8ee;
+  --text-on-dark-subtle: #92add0;
+  --text-on-accent: #0c213d;
 
-  --border-subtle: #e6e0da;
-  --border-strong: rgba(20, 17, 16, 0.2);
-  --border-on-dark: rgba(250, 248, 245, 0.14);
-  --frame-soft: #e2d5ce;
+  --border-subtle: #d6e1f0;
+  --border-strong: rgba(12, 33, 61, 0.2);
+  --border-on-dark: rgba(248, 250, 252, 0.16);
+  --frame-soft: #bdd2f0;
 }
 
 /* --------------------------------------------------------------------------
-   Preset 2: Warm Cream, Forest Green & Marigold (uncomment to try)
+   Preset 2: Ice Blue, Royal Blue & Vibrant Orange (uncomment to try)
+   --------------------------------------------------------------------------
+:root {
+  --bg-page: #f5f8fc;
+  --bg-alt: #e6eef8;
+  --bg-card: #ffffff;
+  --bg-pill: #dce8fb;
+  --bg-pill-text: #164082;
+
+  --surface-primary: #14366b;
+  --surface-dark: #0b1930;
+
+  --accent: #f97316;
+  --accent-hover: #ea580c;
+  --accent-tint: #ffedd5;
+  --accent-tint-text: #c2410c;
+
+  --text-main: #0b1930;
+  --text-body: #42546e;
+  --text-muted: #64748b;
+
+  --text-on-dark: #f8fafc;
+  --text-on-dark-muted: #cbd8ec;
+  --text-on-dark-subtle: #94a8c7;
+  --text-on-accent: #0b1930;
+
+  --border-subtle: #d8e2f0;
+  --border-strong: rgba(11, 25, 48, 0.2);
+  --border-on-dark: rgba(248, 250, 252, 0.16);
+  --frame-soft: #bfd3f2;
+}
+*/
+
+/* --------------------------------------------------------------------------
+   Preset 3: Warm Alabaster, Midnight Navy & Copper (uncomment to try)
+   --------------------------------------------------------------------------
+:root {
+  --bg-page: #f6f5f2;
+  --bg-alt: #e8e5de;
+  --bg-card: #ffffff;
+  --bg-pill: #e3e8f0;
+  --bg-pill-text: #1b2d48;
+
+  --surface-primary: #182942;
+  --surface-dark: #0f1826;
+
+  --accent: #e57a35;
+  --accent-hover: #cf6826;
+  --accent-tint: #fceddf;
+  --accent-tint-text: #b45318;
+
+  --text-main: #0f1826;
+  --text-body: #495464;
+  --text-muted: #687385;
+
+  --text-on-dark: #f8fafc;
+  --text-on-dark-muted: #cbd5e1;
+  --text-on-dark-subtle: #94a3b8;
+  --text-on-accent: #0f1826;
+
+  --border-subtle: #e0ddd5;
+  --border-strong: rgba(15, 24, 38, 0.2);
+  --border-on-dark: rgba(248, 250, 252, 0.14);
+  --frame-soft: #cbd6e6;
+}
+*/
+
+/* --------------------------------------------------------------------------
+   Preset 4: Warm Cream, Forest Green & Marigold (uncomment to try)
    --------------------------------------------------------------------------
 :root {
   --bg-page: #f4f1ea;
@@ -68,73 +136,5 @@
   --border-strong: rgba(16, 32, 30, 0.2);
   --border-on-dark: rgba(250, 249, 245, 0.14);
   --frame-soft: #c7d8d3;
-}
-*/
-
-/* --------------------------------------------------------------------------
-   Preset 3: Slate, Deep Navy & Cobalt (uncomment to try)
-   --------------------------------------------------------------------------
-:root {
-  --bg-page: #f6f8fc;
-  --bg-alt: #e8eef7;
-  --bg-card: #ffffff;
-  --bg-pill: #e0ebff;
-  --bg-pill-text: #1e3a8a;
-
-  --surface-primary: #13254a;
-  --surface-dark: #0b1221;
-
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-tint: #dbeafe;
-  --accent-tint-text: #1e40af;
-
-  --text-main: #0b1221;
-  --text-body: #475569;
-  --text-muted: #64748b;
-
-  --text-on-dark: #ffffff;
-  --text-on-dark-muted: #cbd5e1;
-  --text-on-dark-subtle: #94a3b8;
-  --text-on-accent: #ffffff;
-
-  --border-subtle: #dde4ef;
-  --border-strong: rgba(11, 18, 33, 0.2);
-  --border-on-dark: rgba(255, 255, 255, 0.14);
-  --frame-soft: #cbd5e1;
-}
-*/
-
-/* --------------------------------------------------------------------------
-   Preset 4: Crisp Stone, Charcoal & Terracotta (uncomment to try)
-   --------------------------------------------------------------------------
-:root {
-  --bg-page: #fafaf9;
-  --bg-alt: #f0efed;
-  --bg-card: #ffffff;
-  --bg-pill: #fdf3ef;
-  --bg-pill-text: #d13a0e;
-
-  --surface-primary: #1c1917;
-  --surface-dark: #111113;
-
-  --accent: #ed4716;
-  --accent-hover: #d13a0e;
-  --accent-tint: #fdf3ef;
-  --accent-tint-text: #b8320b;
-
-  --text-main: #161616;
-  --text-body: #525252;
-  --text-muted: #737373;
-
-  --text-on-dark: #ffffff;
-  --text-on-dark-muted: #d4d4d8;
-  --text-on-dark-subtle: #a1a1aa;
-  --text-on-accent: #ffffff;
-
-  --border-subtle: #e7e5e4;
-  --border-strong: rgba(22, 22, 22, 0.2);
-  --border-on-dark: rgba(255, 255, 255, 0.14);
-  --frame-soft: #d6d3d1;
 }
 */

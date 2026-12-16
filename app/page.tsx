@@ -4,12 +4,16 @@ import type { ReactNode } from "react";
 import { buildMetadata, serviceSchema } from "@/lib/seo";
 import { homeServicesOverview } from "@/data/services";
 import { portfolioProjects } from "@/data/portfolio";
-import { approvedTestimonials, verifiedPlatforms } from "@/config/testimonials";
+import {
+  approvedClientLogos,
+  approvedTestimonials,
+} from "@/config/testimonials";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { HeroLeadForm } from "@/components/forms/HeroLeadForm";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
+import { TestimonialsCarousel } from "@/components/sections/TestimonialsCarousel";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 
 export const metadata = buildMetadata({
@@ -183,17 +187,89 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 2. Dark Charcoal Tech Strip */}
-      <div className="border-y border-white/10 bg-ink py-4 text-on-dark">
+      {/* 2. Brands Worked With Logo Strip */}
+      <div className="border-y border-white/10 bg-ink py-5 text-on-dark">
         <Container>
-          <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
-            <span className="text-xs font-medium text-on-dark-subtle">
-              We build and support:
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+            <span className="shrink-0 text-xs font-medium text-on-dark-subtle">
+              Brands we&apos;ve worked with:
             </span>
-            <div className="flex flex-wrap items-center gap-x-7 gap-y-2 text-xs font-semibold tracking-wide text-on-dark sm:text-sm">
-              {verifiedPlatforms.map((platform) => (
-                <span key={platform}>{platform}</span>
-              ))}
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+              {approvedClientLogos.length > 0
+                ? approvedClientLogos.map((brand) =>
+                    brand.imageSrc ? (
+                      <Image
+                        key={brand.name}
+                        src={brand.imageSrc}
+                        alt={brand.name}
+                        width={120}
+                        height={32}
+                        className="h-7 w-auto object-contain opacity-90 transition-opacity hover:opacity-100"
+                      />
+                    ) : (
+                      <span
+                        key={brand.name}
+                        className="text-sm font-semibold tracking-wide text-on-dark"
+                      >
+                        {brand.name}
+                      </span>
+                    )
+                  )
+                : [
+                    {
+                      id: "01",
+                      mark: (
+                        <svg aria-hidden="true" className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                          <rect x="3" y="3" width="8" height="8" rx="2" />
+                          <rect x="13" y="13" width="8" height="8" rx="2" opacity="0.6" />
+                          <circle cx="17" cy="7" r="4" opacity="0.85" />
+                        </svg>
+                      ),
+                    },
+                    {
+                      id: "02",
+                      mark: (
+                        <svg aria-hidden="true" className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M12 2L21 7v10l-9 5-9-5V7l9-5z" opacity="0.85" />
+                        </svg>
+                      ),
+                    },
+                    {
+                      id: "03",
+                      mark: (
+                        <svg aria-hidden="true" className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                          <circle cx="9" cy="12" r="6" opacity="0.85" />
+                          <circle cx="15" cy="12" r="6" opacity="0.55" />
+                        </svg>
+                      ),
+                    },
+                    {
+                      id: "04",
+                      mark: (
+                        <svg aria-hidden="true" className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M4 18L12 4l8 14H4z" opacity="0.85" />
+                        </svg>
+                      ),
+                    },
+                    {
+                      id: "05",
+                      mark: (
+                        <svg aria-hidden="true" className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                          <rect x="4" y="4" width="16" height="4" rx="2" />
+                          <rect x="4" y="10" width="12" height="4" rx="2" opacity="0.75" />
+                          <rect x="4" y="16" width="8" height="4" rx="2" opacity="0.5" />
+                        </svg>
+                      ),
+                    },
+                  ].map((slot) => (
+                    <div
+                      key={slot.id}
+                      className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-on-dark-muted"
+                    >
+                      <span className="text-accent">{slot.mark}</span>
+                      <span>Client Logo {slot.id}</span>
+                    </div>
+                  ))}
             </div>
           </div>
         </Container>
@@ -415,7 +491,10 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 7. Centered Marigold Amber CTA Card */}
+      {/* 7. Client Testimonials Section */}
+      <TestimonialsCarousel />
+
+      {/* 8. Centered CTA Card */}
       <CtaBanner
         title="Have a project in mind?"
         description="Tell us a little about your goals and timeline. We reply within one business day."

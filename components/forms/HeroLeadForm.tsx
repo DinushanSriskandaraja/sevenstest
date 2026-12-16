@@ -104,7 +104,7 @@ export function HeroLeadForm() {
         role="status"
         className="rounded-3xl border border-white/10 bg-forest p-6 text-on-dark shadow-xl sm:p-8"
       >
-        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-on-accent">
+        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-ink">
           <svg aria-hidden="true" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
             <path
               fillRule="evenodd"
@@ -125,7 +125,7 @@ export function HeroLeadForm() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackWhatsAppClick("hero_form_success")}
-            className="inline-flex min-h-11 items-center rounded-full bg-accent px-5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover"
+            className="inline-flex min-h-11 items-center rounded-full bg-accent px-5 text-sm font-semibold text-ink transition-colors hover:bg-accent-hover"
           >
             Message on WhatsApp
           </a>
@@ -181,7 +181,7 @@ export function HeroLeadForm() {
                   onClick={() => setForm({ ...form, service: item.value })}
                   className={`min-h-8 rounded-full px-3.5 text-xs transition-colors duration-150 ${
                     active
-                      ? "bg-accent font-semibold text-on-accent"
+                      ? "bg-accent font-semibold text-ink"
                       : "border border-white/20 bg-white/[0.04] font-medium text-on-dark-muted hover:border-white/40 hover:text-white"
                   }`}
                 >
@@ -309,7 +309,7 @@ export function HeroLeadForm() {
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-on-accent transition-[background-color,transform] duration-150 hover:bg-accent-hover active:scale-[0.99] disabled:opacity-60"
+          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-ink transition-[background-color,transform] duration-150 hover:bg-accent-hover active:scale-[0.99] disabled:opacity-60"
         >
           <span>{status === "submitting" ? "Sending..." : "Get my free estimate"}</span>
           {status === "submitting" ? null : <span aria-hidden="true">&rarr;</span>}
