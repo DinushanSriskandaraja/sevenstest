@@ -73,19 +73,24 @@ export function ContactForm() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          ...form,
+          source: "contact_page_form",
+          pageUri: window.location.pathname,
+        }),
       });
 
       const data = (await response.json()) as {
         ok?: boolean;
+        hubspotConfirmed?: boolean;
         error?: string;
       };
 
-      if (!response.ok || !data.ok) {
+      if (!response.ok || !data.ok || !data.hubspotConfirmed) {
         setStatus("error");
         setErrorMessage(
           data.error ||
-            "We could not submit your enquiry. Please check your details and try again."
+            "We could not confirm your enquiry. Please check your details and try again."
         );
         return;
       }
@@ -129,7 +134,12 @@ export function ContactForm() {
     "mt-1.5 w-full rounded-md border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus:border-forest focus:outline-none";
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+    <form
+      onSubmit={handleSubmit}
+      aria-busy={status === "submitting"}
+      className="space-y-5"
+      noValidate
+    >
       {/* Honeypot */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="website-field">Website</label>
@@ -373,9 +383,35 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="w-full rounded-full bg-ink px-7 py-3.5 text-sm font-medium text-white shadow-[0_6px_18px_rgba(11,18,33,0.14)] transition-all hover:bg-forest disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:text-base"
+        className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-ink px-7 py-3.5 text-sm font-medium text-white shadow-[0_6px_18px_rgba(11,18,33,0.14)] transition-all hover:bg-forest disabled:cursor-wait disabled:opacity-75 sm:w-auto sm:text-base"
       >
-        {status === "submitting" ? "Sending Enquiry..." : "Submit Project Enquiry →"}
+        {status === "submitting" ? (
+          <>
+            <svg
+              aria-hidden="true"
+              className="h-4 w-4 animate-spin text-white"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <circle
+                className="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                strokeWidth="4"
+              />
+              <path
+                className="opacity-90"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+              />
+            </svg>
+            <span>Confirming Enquiry...</span>
+          </>
+        ) : (
+          <span>Submit Project Enquiry →</span>
+        )}
       </button>
 
       <p className="border-t border-line pt-4 text-xs leading-relaxed text-body">
