@@ -67,15 +67,23 @@ export function HeroLeadForm() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, source: "hero" }),
+        body: JSON.stringify({
+          ...form,
+          source: "hero_lead_form",
+          pageUri: window.location.pathname,
+        }),
       });
 
-      const data = (await response.json()) as { ok?: boolean; error?: string };
+      const data = (await response.json()) as {
+        ok?: boolean;
+        hubspotConfirmed?: boolean;
+        error?: string;
+      };
 
-      if (!response.ok || !data.ok) {
+      if (!response.ok || !data.ok || !data.hubspotConfirmed) {
         setStatus("error");
         setErrorMessage(
-          data.error || "We could not send your request. Please try again."
+          data.error || "We could not confirm your request. Please try again."
         );
         return;
       }
@@ -152,7 +160,12 @@ export function HeroLeadForm() {
         </h2>
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
+      <form
+        onSubmit={handleSubmit}
+        aria-busy={status === "submitting"}
+        className="mt-5 space-y-4"
+        noValidate
+      >
         <div className="hidden" aria-hidden="true">
           <label htmlFor="hero-website-field">Website</label>
           <input
@@ -309,10 +322,38 @@ export function HeroLeadForm() {
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-ink transition-[background-color,transform] duration-150 hover:bg-accent-hover active:scale-[0.99] disabled:opacity-60"
+          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-ink transition-[background-color,transform] duration-150 hover:bg-accent-hover active:scale-[0.99] disabled:cursor-wait disabled:opacity-75"
         >
-          <span>{status === "submitting" ? "Sending..." : "Get my free estimate"}</span>
-          {status === "submitting" ? null : <span aria-hidden="true">&rarr;</span>}
+          {status === "submitting" ? (
+            <>
+              <svg
+                aria-hidden="true"
+                className="h-4 w-4 animate-spin text-ink"
+                viewBox="0 0 24 24"
+                fill="none"
+              >
+                <circle
+                  className="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                />
+                <path
+                  className="opacity-90"
+                  fill="currentColor"
+                  d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+                />
+              </svg>
+              <span>Confirming request...</span>
+            </>
+          ) : (
+            <>
+              <span>Get my free estimate</span>
+              <span aria-hidden="true">&rarr;</span>
+            </>
+          )}
         </button>
 
         <p className="pt-0.5 text-[11px] leading-relaxed text-on-dark-subtle">

@@ -9,7 +9,9 @@ Configure the following environment variables in your hosting provider (e.g. Ver
 - `NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL` — Conversion label for lead form submissions.
 - `NEXT_PUBLIC_META_PIXEL_ID` — Meta Pixel ID (optional, consent-gated).
 - `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` — Google Search Console HTML tag verification token.
-- `CONTACT_WEBHOOK_URL` — Server-side webhook endpoint (e.g. email relay, CRM, or Slack/n8n) to receive validated `/api/contact` submissions. Never expose this with `NEXT_PUBLIC_`.
+- `HUBSPOT_ACCESS_TOKEN` — HubSpot Private App access token (`pat-...`) used by `/api/contact` to create or update Contacts via the HubSpot CRM v3 API. Grant `crm.objects.contacts.read` and `crm.objects.contacts.write` scopes. Never expose this with `NEXT_PUBLIC_`.
+- `HUBSPOT_PROP_SERVICE`, `HUBSPOT_PROP_BUDGET`, `HUBSPOT_PROP_TIMELINE`, `HUBSPOT_PROP_SOURCE` — *(Optional)* Custom HubSpot Contact property internal names if you want dedicated CRM columns in addition to the formatted `message` summary.
+- `CONTACT_WEBHOOK_URL` — *(Optional)* Secondary server-side webhook endpoint (e.g. email relay, Slack, or n8n) to receive validated `/api/contact` submissions alongside HubSpot. Never expose this with `NEXT_PUBLIC_`.
 
 ## 2. Search Engine Indexing Checklist
 1. Verify `/sitemap.xml` returns all static pages, industry pages, portfolio case studies, and insights articles.

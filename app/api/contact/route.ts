@@ -1,4 +1,8 @@
-import { NextResponse } from "next/server";
+import { NextResponse, connection } from "next/server";
+import {
+  syncContactToHubSpot,
+  verifyHubSpotConnection,
+} from "@/lib/hubspot";
 
 interface ContactPayload {
   fullName?: unknown;
@@ -13,7 +17,15 @@ interface ContactPayload {
   consent?: unknown;
   website?: unknown; // Honeypot
   source?: unknown;
+  pageUri?: unknown;
 }
+
+const QUICK_FORM_SOURCES = new Set([
+  "hero",
+  "hero_lead_form",
+  "hero_quick_bar",
+  "quick_lead_banner",
+]);
 
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const MAX_REQUESTS_PER_WINDOW = 5;
@@ -38,6 +50,39 @@ function asTrimmedString(val: unknown, maxLen = 500): string {
   return val.trim().slice(0, maxLen);
 }
 
+/**
+ * Connection health check (`GET /api/contact`): verifies live HubSpot CRM v3 connectivity.
+ */
+export async function GET(request: Request) {
+  await connection();
+  const forwardedFor = request.headers.get("x-forwarded-for");
+  const ip = forwardedFor?.split(",")[0]?.trim() || "unknown";
+
+  if (isRateLimited(`health:${ip}`)) {
+    return NextResponse.json(
+      { ok: false, hubspotConnected: false, error: "Too many requests." },
+      { status: 429 }
+    );
+  }
+
+  const status = await verifyHubSpotConnection();
+  if (!status.ok) {
+    return NextResponse.json(
+      {
+        ok: false,
+        hubspotConnected: false,
+        error: status.reason,
+      },
+      { status: status.status }
+    );
+  }
+
+  return NextResponse.json({
+    ok: true,
+    hubspotConnected: true,
+  });
+}
+
 export async function POST(request: Request) {
   try {
     const forwardedFor = request.headers.get("x-forwarded-for");
@@ -45,7 +90,10 @@ export async function POST(request: Request) {
 
     if (isRateLimited(ip)) {
       return NextResponse.json(
-        { ok: false, error: "Too many requests. Please wait a minute and try again." },
+        {
+          ok: false,
+          error: "Too many requests. Please wait a minute and try again.",
+        },
         { status: 429 }
       );
     }
@@ -54,38 +102,44 @@ export async function POST(request: Request) {
 
     // Honeypot check: silently accept to avoid tipping off automated bots
     if (typeof body.website === "string" && body.website.trim().length > 0) {
-      return NextResponse.json({ ok: true });
+      return NextResponse.json({ ok: true, hubspotConfirmed: true });
     }
 
-    const isQuickForm = body.source === "hero";
-    const notGiven = "Not provided (quick form)";
+    const rawSource = asTrimmedString(body.source, 60);
+    const isQuickForm = QUICK_FORM_SOURCES.has(rawSource);
+    const normalizedSource =
+      rawSource === "hero"
+        ? "home_hero_quick_form"
+        : rawSource || "contact_page_form";
 
     const fullName = asTrimmedString(body.fullName, 120);
-    const businessName =
-      asTrimmedString(body.businessName, 150) || (isQuickForm ? notGiven : "");
+    const businessName = asTrimmedString(body.businessName, 150);
     const email = asTrimmedString(body.email, 160);
     const phone = asTrimmedString(body.phone, 40);
-    const country =
-      asTrimmedString(body.country, 80) || (isQuickForm ? notGiven : "");
+    const country = asTrimmedString(body.country, 80);
     const service = asTrimmedString(body.service, 80);
-    const budget =
-      asTrimmedString(body.budget, 100) || (isQuickForm ? notGiven : "");
-    const timeline =
-      asTrimmedString(body.timeline, 100) || (isQuickForm ? notGiven : "");
-    const description =
-      asTrimmedString(body.description, 3000) || (isQuickForm ? notGiven : "");
+    const budget = asTrimmedString(body.budget, 100);
+    const timeline = asTrimmedString(body.timeline, 100);
+    const description = asTrimmedString(body.description, 3000);
+    const pageUri = asTrimmedString(body.pageUri, 300);
     const consent = body.consent === true;
 
+    if (!fullName || !service) {
+      return NextResponse.json(
+        { ok: false, error: "Please complete all required fields." },
+        { status: 400 }
+      );
+    }
+
     if (
-      !fullName ||
-      !businessName ||
-      !email ||
-      !phone ||
-      !country ||
-      !service ||
-      !budget ||
-      !timeline ||
-      !description
+      !isQuickForm &&
+      (!businessName ||
+        !email ||
+        !phone ||
+        !country ||
+        !budget ||
+        !timeline ||
+        !description)
     ) {
       return NextResponse.json(
         { ok: false, error: "Please complete all required fields." },
@@ -94,9 +148,24 @@ export async function POST(request: Request) {
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
+    const hasEmail = email.length > 0;
+    const hasPhone = phone.length >= 5 && !/^not provided\b/i.test(phone);
+
+    if (hasEmail && !emailRegex.test(email)) {
       return NextResponse.json(
         { ok: false, error: "Please enter a valid email address." },
+        { status: 400 }
+      );
+    }
+
+    if (!hasEmail && !(isQuickForm && hasPhone)) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: isQuickForm
+            ? "Please provide a valid email address or phone/WhatsApp number."
+            : "Please enter a valid email address.",
+        },
         { status: 400 }
       );
     }
@@ -111,46 +180,67 @@ export async function POST(request: Request) {
       );
     }
 
-    const submission = {
-      source: isQuickForm ? "home_hero_quick_form" : "contact_page_form",
+    const submittedAt = new Date().toISOString();
+
+    const leadData = {
+      source: normalizedSource,
+      pageUri: pageUri || undefined,
       fullName,
-      businessName,
-      email,
-      phone,
-      country,
+      businessName: businessName || undefined,
+      email: hasEmail ? email : undefined,
+      phone: hasPhone ? phone : undefined,
+      country: country || undefined,
       service,
-      budget,
-      timeline,
-      description,
-      submittedAt: new Date().toISOString(),
+      budget: budget || undefined,
+      timeline: timeline || undefined,
+      description: description || undefined,
+      submittedAt,
     };
 
-    const webhookUrl = process.env.CONTACT_WEBHOOK_URL;
-    if (webhookUrl) {
-      const webhookRes = await fetch(webhookUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(submission),
-      });
+    const webhookUrl = process.env.CONTACT_WEBHOOK_URL?.trim();
 
-      if (!webhookRes.ok) {
+    // Wait until HubSpot explicitly confirms the Contact creation/update (plus optional secondary webhook)
+    const [hubspotResult] = await Promise.all([
+      syncContactToHubSpot(leadData),
+      webhookUrl
+        ? fetch(webhookUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(leadData),
+            signal: AbortSignal.timeout(10_000),
+          }).catch(() => null)
+        : Promise.resolve(null),
+    ]);
+
+    if (!hubspotResult.ok) {
+      if (hubspotResult.skipped) {
         return NextResponse.json(
           {
             ok: false,
-            error: "Unable to deliver your enquiry right now. Please email or WhatsApp us directly.",
+            hubspotConfirmed: false,
+            error:
+              "CRM connection is not configured on the server. Please contact us via email or WhatsApp.",
           },
-          { status: 502 }
+          { status: 503 }
         );
       }
-    } else {
-      console.info("[Contact Enquiry]", {
-        service: submission.service,
-        country: submission.country,
-        submittedAt: submission.submittedAt,
-      });
+
+      return NextResponse.json(
+        {
+          ok: false,
+          hubspotConfirmed: false,
+          error:
+            "Unable to confirm your enquiry with our CRM right now. Please try again or reach us via WhatsApp or email.",
+        },
+        { status: 502 }
+      );
     }
 
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({
+      ok: true,
+      hubspotConfirmed: true,
+      contactId: hubspotResult.contactId,
+    });
   } catch {
     return NextResponse.json(
       { ok: false, error: "Invalid request format." },

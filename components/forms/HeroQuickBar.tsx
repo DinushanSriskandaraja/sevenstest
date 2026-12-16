@@ -43,22 +43,27 @@ export function HeroQuickBar() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           fullName: trimmedName,
-          email: isEmail ? trimmedContact : "whatsapp-lead@sevenssolutions.com",
-          phone: isEmail ? "Not provided (hero quick bar)" : trimmedContact,
+          email: isEmail ? trimmedContact : "",
+          phone: isEmail ? "" : trimmedContact,
           service,
           description: isEmail
             ? "Hero quick estimate request"
             : `WhatsApp / Phone callback requested: ${trimmedContact}`,
           consent: true,
           website,
-          source: "hero",
+          source: "hero_quick_bar",
+          pageUri: window.location.pathname,
         }),
       });
 
-      const data = (await response.json()) as { ok?: boolean; error?: string };
-      if (!response.ok || !data.ok) {
+      const data = (await response.json()) as {
+        ok?: boolean;
+        hubspotConfirmed?: boolean;
+        error?: string;
+      };
+      if (!response.ok || !data.ok || !data.hubspotConfirmed) {
         setStatus("error");
-        setError(data.error || "Could not submit right now. Please try again.");
+        setError(data.error || "Could not confirm submission right now. Please try again.");
         return;
       }
 
@@ -97,7 +102,11 @@ export function HeroQuickBar() {
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} noValidate>
+        <form
+          onSubmit={handleSubmit}
+          aria-busy={status === "submitting"}
+          noValidate
+        >
           <div className="hidden" aria-hidden="true">
             <label htmlFor="hero-bar-website">Website</label>
             <input
@@ -181,11 +190,37 @@ export function HeroQuickBar() {
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-forest px-4 text-sm font-semibold text-white transition-colors hover:bg-forest disabled:opacity-60"
+                className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-forest px-4 text-sm font-semibold text-white transition-colors hover:bg-forest disabled:cursor-wait disabled:opacity-75"
               >
-                <span>{status === "submitting" ? "Sending..." : "Get Estimate"}</span>
-                {status === "submitting" ? null : (
-                  <span aria-hidden="true">&rarr;</span>
+                {status === "submitting" ? (
+                  <>
+                    <svg
+                      aria-hidden="true"
+                      className="h-4 w-4 animate-spin text-white"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                    >
+                      <circle
+                        className="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                      />
+                      <path
+                        className="opacity-90"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+                      />
+                    </svg>
+                    <span>Confirming...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Get Estimate</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </>
                 )}
               </button>
             </div>

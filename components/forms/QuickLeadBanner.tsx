@@ -47,18 +47,22 @@ export function QuickLeadBanner({
         body: JSON.stringify({
           fullName: name,
           email,
-          phone: "Not provided (banner form)",
           service,
           consent: true,
           website,
-          source: "hero",
+          source: "quick_lead_banner",
+          pageUri: window.location.pathname,
         }),
       });
 
-      const data = (await response.json()) as { ok?: boolean; error?: string };
-      if (!response.ok || !data.ok) {
+      const data = (await response.json()) as {
+        ok?: boolean;
+        hubspotConfirmed?: boolean;
+        error?: string;
+      };
+      if (!response.ok || !data.ok || !data.hubspotConfirmed) {
         setStatus("error");
-        setError(data.error || "Unable to send right now. Please try again.");
+        setError(data.error || "Unable to confirm right now. Please try again.");
         return;
       }
 
@@ -106,7 +110,12 @@ export function QuickLeadBanner({
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-3" noValidate>
+              <form
+                onSubmit={handleSubmit}
+                aria-busy={status === "submitting"}
+                className="space-y-3"
+                noValidate
+              >
                 <div className="hidden" aria-hidden="true">
                   <label htmlFor="banner-website">Website</label>
                   <input
@@ -180,12 +189,38 @@ export function QuickLeadBanner({
                   <button
                     type="submit"
                     disabled={status === "submitting"}
-                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-ink px-6 text-sm font-medium text-white transition-colors hover:bg-forest disabled:opacity-60"
+                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-ink px-6 text-sm font-medium text-white transition-colors hover:bg-forest disabled:cursor-wait disabled:opacity-75"
                   >
-                    <span>
-                      {status === "submitting" ? "Sending..." : "Send Message"}
-                    </span>
-                    <span aria-hidden="true">&rarr;</span>
+                    {status === "submitting" ? (
+                      <>
+                        <svg
+                          aria-hidden="true"
+                          className="h-4 w-4 animate-spin text-white"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                        >
+                          <circle
+                            className="opacity-25"
+                            cx="12"
+                            cy="12"
+                            r="10"
+                            stroke="currentColor"
+                            strokeWidth="4"
+                          />
+                          <path
+                            className="opacity-90"
+                            fill="currentColor"
+                            d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+                          />
+                        </svg>
+                        <span>Confirming...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Send Message</span>
+                        <span aria-hidden="true">&rarr;</span>
+                      </>
+                    )}
                   </button>
                 </div>
 
