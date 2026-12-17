@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
@@ -25,7 +26,7 @@ export async function generateMetadata({
   });
 }
 
-export default async function IndustryDetailPage({
+async function IndustryContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -38,4 +39,16 @@ export default async function IndustryDetailPage({
   }
 
   return <IndustryPageTemplate industry={industry} />;
+}
+
+export default function IndustryDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-page" />}>
+      <IndustryContent params={params} />
+    </Suspense>
+  );
 }
