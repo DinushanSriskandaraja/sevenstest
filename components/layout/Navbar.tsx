@@ -57,7 +57,7 @@ export function Navbar() {
           className="flex h-[74px] items-center justify-between gap-6"
         >
           <Link href="/" aria-label="Sevens Solutions Home">
-            <BrandLogo dark={false} />
+            <BrandLogo dark={false} priority />
           </Link>
 
           <ul className="hidden items-center gap-1.5 lg:flex">

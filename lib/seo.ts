@@ -63,6 +63,7 @@ export function organizationSchema() {
     "@type": "Organization",
     name: siteConfig.name,
     url: siteConfig.url,
+    logo: absoluteUrl("/logo/sevens-icon-navy.png"),
     email: siteConfig.email,
     description: siteConfig.description,
     areaServed: ["Sri Lanka", "International"],
