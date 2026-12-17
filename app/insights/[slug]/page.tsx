@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -39,7 +40,7 @@ export async function generateMetadata({
   });
 }
 
-export default async function InsightArticlePage({
+async function InsightArticleContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -187,5 +188,17 @@ export default async function InsightArticlePage({
         trackingSource={`insight_article_${article.slug}`}
       />
     </>
+  );
+}
+
+export default function InsightArticlePage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-page" />}>
+      <InsightArticleContent params={params} />
+    </Suspense>
   );
 }

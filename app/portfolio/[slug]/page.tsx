@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
@@ -29,7 +30,7 @@ export async function generateMetadata({
   });
 }
 
-export default async function CaseStudyPage({
+async function CaseStudyContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -195,5 +196,17 @@ export default async function CaseStudyPage({
         trackingSource={`case_study_cta_${project.slug}`}
       />
     </>
+  );
+}
+
+export default function CaseStudyPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-page" />}>
+      <CaseStudyContent params={params} />
+    </Suspense>
   );
 }
