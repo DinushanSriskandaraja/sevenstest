@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/lib/site-config";
@@ -71,6 +72,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <CookieConsent />
         <AnalyticsProvider />
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-KBP8D3GR"
+          strategy="afterInteractive"
+        />
+        <Script id="gtm-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
       </body>
     </html>
   );
