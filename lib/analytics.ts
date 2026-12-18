@@ -44,8 +44,16 @@ export function setStoredConsent(state: "granted" | "denied"): void {
   }
 }
 
+function pushToDataLayer(event: string, params?: Record<string, string>) {
+  if (typeof window === "undefined") return;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event, ...params });
+}
+
 function trackEvent(eventName: string, params?: Record<string, string>) {
   if (typeof window === "undefined") return;
+  pushToDataLayer(eventName, params);
+
   if (getStoredConsent() !== "granted") return;
 
   if (typeof window.gtag === "function") {
@@ -58,6 +66,11 @@ function trackEvent(eventName: string, params?: Record<string, string>) {
 
 export function trackFormSubmission(service: string) {
   if (typeof window === "undefined") return;
+  pushToDataLayer("generate_lead", {
+    event_category: "enquiry",
+    service_requested: service,
+  });
+
   if (getStoredConsent() !== "granted") return;
 
   if (typeof window.gtag === "function") {
@@ -91,4 +104,8 @@ export function trackPhoneClick(source: string) {
 
 export function trackConsultationClick(source: string) {
   trackEvent("consultation_cta_click", { source });
+}
+
+export function trackSocialClick(platform: string, source: string) {
+  trackEvent("social_click", { platform, source });
 }

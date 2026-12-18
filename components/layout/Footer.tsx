@@ -4,7 +4,11 @@ import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
 import { Container } from "@/components/ui/Container";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-import { trackPhoneClick, trackWhatsAppClick } from "@/lib/analytics";
+import {
+  trackPhoneClick,
+  trackSocialClick,
+  trackWhatsAppClick,
+} from "@/lib/analytics";
 
 export function Footer() {
   const currentYear = 2026;
@@ -157,6 +161,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
+                  onClick={() => trackSocialClick("linkedin", "footer")}
                   className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-xs font-medium text-on-dark transition-colors hover:border-accent hover:text-accent"
                 >
                   in
@@ -168,6 +173,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Facebook"
+                  onClick={() => trackSocialClick("facebook", "footer")}
                   className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-xs font-medium text-on-dark transition-colors hover:border-accent hover:text-accent"
                 >
                   f

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackSocialClick, trackWhatsAppClick } from "@/lib/analytics";
 
 export function ShareButtons({
   url,
@@ -33,6 +34,7 @@ export function ShareButtons({
         href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackSocialClick("linkedin", "article_share")}
         className="rounded border border-line px-3 py-1.5 text-xs font-medium text-ink hover:border-forest hover:text-forest"
       >
         LinkedIn
@@ -41,6 +43,7 @@ export function ShareButtons({
         href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackSocialClick("facebook", "article_share")}
         className="rounded border border-line px-3 py-1.5 text-xs font-medium text-ink hover:border-forest hover:text-forest"
       >
         Facebook
@@ -49,6 +52,7 @@ export function ShareButtons({
         href={`https://wa.me/?text=${encodedTitle}%20${encodedUrl}`}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackWhatsAppClick("article_share")}
         className="rounded border border-line px-3 py-1.5 text-xs font-medium text-ink hover:border-forest hover:text-forest"
       >
         WhatsApp
