@@ -55,6 +55,7 @@ export const contactConfig = {
       process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL || "",
     metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID || "",
     googleSiteVerification:
-      process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "",
+      process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+      "9jv4iJcB_NRjqOcwE6vRBlMotFfen1FK4zgExnVCT3g",
   },
 } as const;
